@@ -1,10 +1,9 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 → 1.1.0
-Modified principles: I. Domain-Aligned Modularity; II. Modular Monolith Before Service Extraction;
-IV. Explicit Contracts and Data Ownership
+Version change: 1.1.0 → 1.2.0
+Modified principles: V. Verifiable Quality and Operations
 Added principles: none
-Modified sections: Architecture and Technology Constraints; Development Workflow
+Modified sections: Development Workflow
 Added sections: none
 Removed sections: none
 Follow-up TODOs: record original ratification date when known
@@ -52,7 +51,9 @@ isolated. These rules allow modules to evolve and services to be deployed
 independently.
 
 ### V. Verifiable Quality and Operations
-Changes MUST include automated tests appropriate to their boundaries. Module
+Changes MUST include automated tests appropriate to their boundaries when the
+user explicitly asks for test creation. Agents MUST NOT write, modify, or
+generate tests until the user explicitly asks them to. When authorized, module
 contracts and service integrations MUST have focused integration or contract
 tests. Deployable services MUST provide structured logs, health signals, and
 actionable error reporting. Tests and operational signals MUST verify behavior,
@@ -83,10 +84,11 @@ update that document and this constitution when they change a governing rule.
 Feature specifications and implementation plans MUST identify affected domain
 modules, boundary changes, data ownership, API compatibility, event delivery,
 cache behavior, and migration impact. Pull requests MUST demonstrate compliance
-with these principles and pass relevant automated tests. Changes to service
-boundaries MUST include integration or contract-test coverage. Reviewers MUST
-require documented rationale for exceptions and record accepted exceptions with
-their scope.
+with these principles and pass relevant existing automated tests. Agents MUST
+NOT create, modify, or generate test files without an explicit user request.
+Changes to service boundaries MUST include integration or contract-test coverage
+when the user authorizes test creation. Reviewers MUST require documented
+rationale for exceptions and record accepted exceptions with their scope.
 
 ## Governance
 
@@ -102,4 +104,4 @@ MINOR for new or materially expanded principles, and PATCH for clarifications
 that do not change requirements. If another project artifact conflicts with this
 constitution, the conflict MUST be resolved before implementation proceeds.
 
-**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE): original adoption date unknown | **Last Amended**: 2026-12-25
+**Version**: 1.2.0 | **Ratified**: TODO(RATIFICATION_DATE): original adoption date unknown | **Last Amended**: 2026-12-26

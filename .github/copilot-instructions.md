@@ -2,12 +2,8 @@
 
 ## Analyzing Complex Monolith Logic
 
-- For analysis that spans modules, follows an end-to-end flow, or depends on
-  relationships that are hard to establish with a local lookup, use the
-  repository's Graphify skill before drawing conclusions. Invoke the `graphify`
-  skill and follow its instructions.
 - First check whether `graphify-out/graph.json` exists. If it does, query that
-  graph for the relevant flow or relationships. Do not rebuild an existing graph
+  graph using `graphify query <your question>` for the relevant flow or relationships. Do not rebuild an existing graph
   for an analysis question.
 - If no graph exists, use the Graphify skill to build one before analyzing
   complicated monolith behavior. Do not substitute guesses or a partial text

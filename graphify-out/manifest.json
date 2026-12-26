@@ -1,0 +1,980 @@
+{
+  "NewsFeedSystemDesign/.specify/feature.json": {
+    "mtime": 1798175050.7171032,
+    "seen": 1798209897.091595,
+    "ast_hash": "1ad64ed631e5cc1cf5701f6cb119ed24",
+    "semantic_hash": "1ad64ed631e5cc1cf5701f6cb119ed24"
+  },
+  "NewsFeedSystemDesign/.specify/init-options.json": {
+    "mtime": 1797775310.8865914,
+    "seen": 1798209897.0916014,
+    "ast_hash": "b367c617e569d74b65a8bcfd7c87a80f",
+    "semantic_hash": "b367c617e569d74b65a8bcfd7c87a80f"
+  },
+  "NewsFeedSystemDesign/.specify/integration.json": {
+    "mtime": 1797775310.752378,
+    "seen": 1798209897.0916047,
+    "ast_hash": "04eae6e2517325106707261232c270b7",
+    "semantic_hash": "04eae6e2517325106707261232c270b7"
+  },
+  "NewsFeedSystemDesign/.specify/integrations/agy.manifest.json": {
+    "mtime": 1797775310.7488112,
+    "seen": 1798209897.0916073,
+    "ast_hash": "b8e09e2058a2e9cf7cdd5f335c318405",
+    "semantic_hash": "b8e09e2058a2e9cf7cdd5f335c318405"
+  },
+  "NewsFeedSystemDesign/.specify/integrations/junie.manifest.json": {
+    "mtime": 1797770654.3413982,
+    "seen": 1798209897.0916097,
+    "ast_hash": "996cb6d0faaefab0ac7f863690d95abc",
+    "semantic_hash": "996cb6d0faaefab0ac7f863690d95abc"
+  },
+  "NewsFeedSystemDesign/.specify/integrations/speckit.manifest.json": {
+    "mtime": 1797775310.8804665,
+    "seen": 1798209897.0916126,
+    "ast_hash": "140dac7d0777432591a2049573fbed26",
+    "semantic_hash": "140dac7d0777432591a2049573fbed26"
+  },
+  "NewsFeedSystemDesign/.specify/memory/.constitution-template.json": {
+    "mtime": 1797770654.417607,
+    "seen": 1798209897.0916152,
+    "ast_hash": "7e3332a78cec1722b4351c6bf52dfc51",
+    "semantic_hash": "7e3332a78cec1722b4351c6bf52dfc51"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/bash/check-prerequisites.sh": {
+    "mtime": 1797770654.3966293,
+    "seen": 1798209897.0916197,
+    "ast_hash": "1e3da665a8cb076af9d7c862dbd84fd5",
+    "semantic_hash": "1e3da665a8cb076af9d7c862dbd84fd5"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/bash/common.sh": {
+    "mtime": 1797770654.39301,
+    "seen": 1798209897.091623,
+    "ast_hash": "da1fa988550598fe22bf1e557501ac1c",
+    "semantic_hash": "da1fa988550598fe22bf1e557501ac1c"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/bash/create-new-feature.sh": {
+    "mtime": 1797770654.3917875,
+    "seen": 1798209897.0916252,
+    "ast_hash": "69c82567b65126104915a2a9f6b7fab5",
+    "semantic_hash": "69c82567b65126104915a2a9f6b7fab5"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/bash/markdown_sections.py": {
+    "mtime": 1797770654.3989809,
+    "seen": 1798209897.0916271,
+    "ast_hash": "858a09f7b496c61d2a70c9b04b21c837",
+    "semantic_hash": "858a09f7b496c61d2a70c9b04b21c837"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/bash/resolve-template.sh": {
+    "mtime": 1797770654.3978043,
+    "seen": 1798209897.0916293,
+    "ast_hash": "8e3dfe574895c76bb9cd555fea0ce54d",
+    "semantic_hash": "8e3dfe574895c76bb9cd555fea0ce54d"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/bash/setup-plan.sh": {
+    "mtime": 1797770654.3954546,
+    "seen": 1798209897.0916314,
+    "ast_hash": "0a509dca68e823ab579ad941bb15691b",
+    "semantic_hash": "0a509dca68e823ab579ad941bb15691b"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/bash/setup-tasks.sh": {
+    "mtime": 1797770654.3942566,
+    "seen": 1798209897.0916333,
+    "ast_hash": "30ec558a29cb7cee770f6a1238a6e68b",
+    "semantic_hash": "30ec558a29cb7cee770f6a1238a6e68b"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/python/check_prerequisites.py": {
+    "mtime": 1797770654.3880649,
+    "seen": 1798209897.0916352,
+    "ast_hash": "f6b3f2b526e807fda8cdac17e41a9915",
+    "semantic_hash": "f6b3f2b526e807fda8cdac17e41a9915"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/python/common.py": {
+    "mtime": 1797770654.3827703,
+    "seen": 1798209897.0916371,
+    "ast_hash": "7b83a11af0ee1e0a221ac797605a5459",
+    "semantic_hash": "7b83a11af0ee1e0a221ac797605a5459"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/python/create_new_feature.py": {
+    "mtime": 1797770654.3892832,
+    "seen": 1798209897.091639,
+    "ast_hash": "6f70228cf5dafbfa458a5da78bb7968a",
+    "semantic_hash": "6f70228cf5dafbfa458a5da78bb7968a"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/python/markdown_sections.py": {
+    "mtime": 1797770654.3905718,
+    "seen": 1798209897.091641,
+    "ast_hash": "858a09f7b496c61d2a70c9b04b21c837",
+    "semantic_hash": "858a09f7b496c61d2a70c9b04b21c837"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/python/resolve_template.py": {
+    "mtime": 1797770654.385531,
+    "seen": 1798209897.0916426,
+    "ast_hash": "951df59d2af53ffb0eecc3091597e29a",
+    "semantic_hash": "951df59d2af53ffb0eecc3091597e29a"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/python/setup_plan.py": {
+    "mtime": 1797770654.3840916,
+    "seen": 1798209897.0916448,
+    "ast_hash": "25d9cb71d5c7a0ca4aae10d5f90dea1c",
+    "semantic_hash": "25d9cb71d5c7a0ca4aae10d5f90dea1c"
+  },
+  "NewsFeedSystemDesign/.specify/scripts/python/setup_tasks.py": {
+    "mtime": 1797770654.3868062,
+    "seen": 1798209897.0916464,
+    "ast_hash": "db5b00d099b44dd41ac722ba5f3a0a23",
+    "semantic_hash": "db5b00d099b44dd41ac722ba5f3a0a23"
+  },
+  "NewsFeedSystemDesign/.specify/workflows/runs/f5fde079/inputs.json": {
+    "mtime": 1797774137.48127,
+    "seen": 1798209897.0916483,
+    "ast_hash": "099acd27254a19da652a280959e6bffd",
+    "semantic_hash": "099acd27254a19da652a280959e6bffd"
+  },
+  "NewsFeedSystemDesign/.specify/workflows/runs/f5fde079/state.json": {
+    "mtime": 1797774137.4807758,
+    "seen": 1798209897.0916505,
+    "ast_hash": "fbf124e3cb601603012826e0ca326b38",
+    "semantic_hash": "fbf124e3cb601603012826e0ca326b38"
+  },
+  "NewsFeedSystemDesign/.specify/workflows/runs/f5fde079/workflow.yml": {
+    "mtime": 1797774137.3691738,
+    "seen": 1798209897.0916526,
+    "ast_hash": "6e936425b63a32f01267e21d0f556511",
+    "semantic_hash": "6e936425b63a32f01267e21d0f556511"
+  },
+  "NewsFeedSystemDesign/.specify/workflows/speckit/workflow.yml": {
+    "mtime": 1795852388.6976225,
+    "seen": 1798209897.0916543,
+    "ast_hash": "7286e2a3660b3c71fdcbfd2f751f2bce",
+    "semantic_hash": "7286e2a3660b3c71fdcbfd2f751f2bce"
+  },
+  "NewsFeedSystemDesign/.specify/workflows/workflow-registry.json": {
+    "mtime": 1797770654.4135122,
+    "seen": 1798209897.0916562,
+    "ast_hash": "df9edf30b8b6667d817110d4ecb3eaae",
+    "semantic_hash": "df9edf30b8b6667d817110d4ecb3eaae"
+  },
+  "NewsFeedSystemDesign/contracts/openapi.yaml": {
+    "mtime": 1797777370.494161,
+    "seen": 1798209897.0916579,
+    "ast_hash": "910c4f180456203a37e36e50ffd1da9f",
+    "semantic_hash": "910c4f180456203a37e36e50ffd1da9f"
+  },
+  "NewsFeedSystemDesign/cucumber/java/com/example/newsfeedsystemdesign/bdd/CucumberSpringConfig.java": {
+    "mtime": 1798121853.8748682,
+    "seen": 1798209897.0916598,
+    "ast_hash": "b64f3921b60291b830fa70afece17e69",
+    "semantic_hash": "b64f3921b60291b830fa70afece17e69"
+  },
+  "NewsFeedSystemDesign/cucumber/java/com/example/newsfeedsystemdesign/bdd/FeedStepDefinitions.java": {
+    "mtime": 1798171742.5818708,
+    "seen": 1798209897.0916615,
+    "ast_hash": "3980b43790e6518dca6a604cfda1dc5c",
+    "semantic_hash": "3980b43790e6518dca6a604cfda1dc5c"
+  },
+  "NewsFeedSystemDesign/cucumber/java/com/example/newsfeedsystemdesign/bdd/RunCucumberTest.java": {
+    "mtime": 1797947086.6377723,
+    "seen": 1798209897.0916634,
+    "ast_hash": "aba6f7a882b458d2df25347507fdbe1c",
+    "semantic_hash": "aba6f7a882b458d2df25347507fdbe1c"
+  },
+  "NewsFeedSystemDesign/load-tests/feed-load.js": {
+    "mtime": 1798124805.483,
+    "seen": 1798209897.0916655,
+    "ast_hash": "301633a252bee78e30da2aca4b01a0b6",
+    "semantic_hash": "301633a252bee78e30da2aca4b01a0b6"
+  },
+  "NewsFeedSystemDesign/mvnw": {
+    "mtime": 1797770211.3526776,
+    "seen": 1798209897.0916672,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "NewsFeedSystemDesign/pom.xml": {
+    "mtime": 1798129431.293,
+    "seen": 1798209897.0916693,
+    "ast_hash": "0fccd8ad63d054e93faba2779f528a5f",
+    "semantic_hash": "0fccd8ad63d054e93faba2779f528a5f"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/NewsFeedSystemDesignApplication.java": {
+    "mtime": 1798125223.915,
+    "seen": 1798209897.0916712,
+    "ast_hash": "68eab25497d56e33756074d15bef05b0",
+    "semantic_hash": "68eab25497d56e33756074d15bef05b0"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/FeedController.java": {
+    "mtime": 1797781166.8551228,
+    "seen": 1798209897.0916734,
+    "ast_hash": "a5a6656b0e027f0db94721a955017b9d",
+    "semantic_hash": "a5a6656b0e027f0db94721a955017b9d"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/JwtTokenValidator.java": {
+    "mtime": 1798121853.7229664,
+    "seen": 1798209897.0916753,
+    "ast_hash": "241b26aede3675fd93126668df62205e",
+    "semantic_hash": "241b26aede3675fd93126668df62205e"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/PerfSecurityConfig.java": {
+    "mtime": 1798121853.8278985,
+    "seen": 1798209897.0916772,
+    "ast_hash": "88cb2cb49772d4daa1d5095da7cf07ff",
+    "semantic_hash": "88cb2cb49772d4daa1d5095da7cf07ff"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/SecurityConfig.java": {
+    "mtime": 1798123834.376,
+    "seen": 1798209897.0916789,
+    "ast_hash": "8c4f25132032f56bd24efb1b30d1da30",
+    "semantic_hash": "8c4f25132032f56bd24efb1b30d1da30"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/fanout/FanoutOrchestrator.java": {
+    "mtime": 1797780494.3738527,
+    "seen": 1798209897.091681,
+    "ast_hash": "9e16322680967e3c7d7487e70925c0ae",
+    "semantic_hash": "9e16322680967e3c7d7487e70925c0ae"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/CachedTimeline.java": {
+    "mtime": 1798175761.6836996,
+    "seen": 1798209897.091683,
+    "ast_hash": "897b6f4fe41d9a27dbc0a858cd9c076f",
+    "semantic_hash": "897b6f4fe41d9a27dbc0a858cd9c076f"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/FeedQueryPort.java": {
+    "mtime": 1798175761.6866996,
+    "seen": 1798209897.0916846,
+    "ast_hash": "257b70a62266feaed590e864d55b47db",
+    "semantic_hash": "257b70a62266feaed590e864d55b47db"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/FeedWritePort.java": {
+    "mtime": 1798176897.001,
+    "seen": 1798209897.0916865,
+    "ast_hash": "a01f784b7632341cd88c10f0266b8ab1",
+    "semantic_hash": "a01f784b7632341cd88c10f0266b8ab1"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/TimelineEntry.java": {
+    "mtime": 1798175604.6296377,
+    "seen": 1798209897.0916884,
+    "ast_hash": "5e780632b8f5bb99b55dea2373b0386f",
+    "semantic_hash": "5e780632b8f5bb99b55dea2373b0386f"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserEntity.java": {
+    "mtime": 1797781155.8587453,
+    "seen": 1798209897.0916932,
+    "ast_hash": "ce456f8c411bfd11e797e7de07312759",
+    "semantic_hash": "ce456f8c411bfd11e797e7de07312759"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserQueryPort.java": {
+    "mtime": 1797781155.917742,
+    "seen": 1798209897.091695,
+    "ast_hash": "5ed9e1f5aa17d9525695a09a826aaeb4",
+    "semantic_hash": "5ed9e1f5aa17d9525695a09a826aaeb4"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserRepository.java": {
+    "mtime": 1797781155.8917434,
+    "seen": 1798209897.091697,
+    "ast_hash": "f716a14d3d4ea15493cb14d06dc45d69",
+    "semantic_hash": "f716a14d3d4ea15493cb14d06dc45d69"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserSettingsEntity.java": {
+    "mtime": 1797778537.6287436,
+    "seen": 1798209897.0916986,
+    "ast_hash": "5ba9b230f3fc5a95a92d8f7369da8e11",
+    "semantic_hash": "5ba9b230f3fc5a95a92d8f7369da8e11"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserSettingsRepository.java": {
+    "mtime": 1797778537.6517448,
+    "seen": 1798209897.0917006,
+    "ast_hash": "4ba7588c8ff3be46ed6e71637903fc23",
+    "semantic_hash": "4ba7588c8ff3be46ed6e71637903fc23"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/notification/NotificationListener.java": {
+    "mtime": 1798171713.9057312,
+    "seen": 1798209897.0917022,
+    "ast_hash": "1c59306179af738f58c87085c41b5340",
+    "semantic_hash": "1c59306179af738f58c87085c41b5340"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/notification/NotificationLogEntity.java": {
+    "mtime": 1798171705.3639946,
+    "seen": 1798209897.0917046,
+    "ast_hash": "454e60936f28e2cd4e26ca2fab8db4e5",
+    "semantic_hash": "454e60936f28e2cd4e26ca2fab8db4e5"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/notification/NotificationLogRepository.java": {
+    "mtime": 1797778556.7689173,
+    "seen": 1798209897.0917065,
+    "ast_hash": "adce356257ce5554b58d7a8674a71846",
+    "semantic_hash": "adce356257ce5554b58d7a8674a71846"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/post/PostCommandPort.java": {
+    "mtime": 1798171705.3719943,
+    "seen": 1798209897.0917087,
+    "ast_hash": "f96fdeae32f9d3a227c2d6f1b54492b6",
+    "semantic_hash": "f96fdeae32f9d3a227c2d6f1b54492b6"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/post/PostEntity.java": {
+    "mtime": 1798171705.3619945,
+    "seen": 1798209897.0917106,
+    "ast_hash": "0e478c6331ace3c8c2aaa43ac77b0ca7",
+    "semantic_hash": "0e478c6331ace3c8c2aaa43ac77b0ca7"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/post/PostQueryPort.java": {
+    "mtime": 1798171705.3699944,
+    "seen": 1798209897.0917127,
+    "ast_hash": "a4115bed55d80366497c1a36ded0812a",
+    "semantic_hash": "a4115bed55d80366497c1a36ded0812a"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/post/PostRepository.java": {
+    "mtime": 1798171705.3669944,
+    "seen": 1798209897.0917149,
+    "ast_hash": "e110b8b6db40f518ab731421e60611f4",
+    "semantic_hash": "e110b8b6db40f518ab731421e60611f4"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/RelationshipEntity.java": {
+    "mtime": 1798173405.525,
+    "seen": 1798209897.0917168,
+    "ast_hash": "862b09aabac8dd27cbe253a0fd95f56d",
+    "semantic_hash": "862b09aabac8dd27cbe253a0fd95f56d"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/RelationshipRepository.java": {
+    "mtime": 1797781155.9737387,
+    "seen": 1798209897.0917187,
+    "ast_hash": "773179551d8ac3acadefa1b2259bdd45",
+    "semantic_hash": "773179551d8ac3acadefa1b2259bdd45"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/SocialGraphPort.java": {
+    "mtime": 1797781156.003737,
+    "seen": 1798209897.0917208,
+    "ast_hash": "a901c2d809b39f53daab130eca7dc53c",
+    "semantic_hash": "a901c2d809b39f53daab130eca7dc53c"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/shared/CacheClient.java": {
+    "mtime": 1798175610.8475857,
+    "seen": 1798209897.091723,
+    "ast_hash": "6b267aee06fcbee39562403d2ac8014d",
+    "semantic_hash": "6b267aee06fcbee39562403d2ac8014d"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/shared/Clock.java": {
+    "mtime": 1797778530.8493636,
+    "seen": 1798209897.091725,
+    "ast_hash": "f7f73eebb0a250ec1cf6f158a284f833",
+    "semantic_hash": "f7f73eebb0a250ec1cf6f158a284f833"
+  },
+  "NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/shared/NewsFeedProperties.java": {
+    "mtime": 1798121853.626029,
+    "seen": 1798209897.0917268,
+    "ast_hash": "fe7d0dd80b47c04f9af47ab3a5683fbb",
+    "semantic_hash": "fe7d0dd80b47c04f9af47ab3a5683fbb"
+  },
+  "NewsFeedSystemDesign/src/main/resources/application-perf.yaml": {
+    "mtime": 1797947511.5982199,
+    "seen": 1798209897.091729,
+    "ast_hash": "9bad79b00cf58c8fcf40734ee05cbec5",
+    "semantic_hash": "9bad79b00cf58c8fcf40734ee05cbec5"
+  },
+  "NewsFeedSystemDesign/src/main/resources/application-sqlite.yaml": {
+    "mtime": 1798177128.146,
+    "seen": 1798209897.0917308,
+    "ast_hash": "e6ae96bfdf97efd088da90e86a92f3c8",
+    "semantic_hash": "e6ae96bfdf97efd088da90e86a92f3c8"
+  },
+  "NewsFeedSystemDesign/src/main/resources/application.yaml": {
+    "mtime": 1798176606.088,
+    "seen": 1798209897.091733,
+    "ast_hash": "c6bc770b3da4cd4e1e5dafbdbf9d8cf0",
+    "semantic_hash": "c6bc770b3da4cd4e1e5dafbdbf9d8cf0"
+  },
+  "NewsFeedSystemDesign/src/main/resources/data-sqlite.sql": {
+    "mtime": 1798181723.9771316,
+    "seen": 1798209897.0917351,
+    "ast_hash": "dc697d33bac1db6a883e77b3c54b80fc",
+    "semantic_hash": "dc697d33bac1db6a883e77b3c54b80fc"
+  },
+  "NewsFeedSystemDesign/src/main/resources/data.sql": {
+    "mtime": 1798181723.9761317,
+    "seen": 1798209897.0917373,
+    "ast_hash": "cadf6ffc21d38f93e9788d9262859d9b",
+    "semantic_hash": "cadf6ffc21d38f93e9788d9262859d9b"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/NewsFeedSystemDesignApplicationTests.java": {
+    "mtime": 1798181723.9811318,
+    "seen": 1798209897.0917392,
+    "ast_hash": "81f709989c6c52ecbe12b66bb2877f5b",
+    "semantic_hash": "81f709989c6c52ecbe12b66bb2877f5b"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/edge/JwtTokenValidatorTest.java": {
+    "mtime": 1798121853.9258354,
+    "seen": 1798209897.0917408,
+    "ast_hash": "0fc730efdbbac034eba41be8bd651819",
+    "semantic_hash": "0fc730efdbbac034eba41be8bd651819"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/fanout/FanoutOrchestratorTest.java": {
+    "mtime": 1797947077.7288988,
+    "seen": 1798209897.0917428,
+    "ast_hash": "e9aba0e31691967f86e5381e8870f8d3",
+    "semantic_hash": "e9aba0e31691967f86e5381e8870f8d3"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/feed/FeedQueryServiceTest.java": {
+    "mtime": 1798181762.2620585,
+    "seen": 1798209897.0917447,
+    "ast_hash": "9f3f7b0ea4b7d807630a8d14d740efea",
+    "semantic_hash": "9f3f7b0ea4b7d807630a8d14d740efea"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/feed/FeedWriteServiceTest.java": {
+    "mtime": 1798181723.9791317,
+    "seen": 1798209897.0917466,
+    "ast_hash": "b3fe67593d9ee16856244a1a5c8aa520",
+    "semantic_hash": "b3fe67593d9ee16856244a1a5c8aa520"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/identity/UserQueryServiceTest.java": {
+    "mtime": 1797947077.6369002,
+    "seen": 1798209897.0917487,
+    "ast_hash": "28c1d0d6ec577783bff5ad7643499961",
+    "semantic_hash": "28c1d0d6ec577783bff5ad7643499961"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/post/PostServiceTest.java": {
+    "mtime": 1797947077.579901,
+    "seen": 1798209897.0917506,
+    "ast_hash": "3942908be998134cf4af838f13051f52",
+    "semantic_hash": "3942908be998134cf4af838f13051f52"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/socialgraph/SocialGraphServiceTest.java": {
+    "mtime": 1798171720.4305322,
+    "seen": 1798209897.0917525,
+    "ast_hash": "59c9a86af06816786778cf011eb64944",
+    "semantic_hash": "59c9a86af06816786778cf011eb64944"
+  },
+  "NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/shared/CacheClientTest.java": {
+    "mtime": 1798175627.2494378,
+    "seen": 1798209897.0917542,
+    "ast_hash": "d4a3858c5a1737bf7ab570690240e5ad",
+    "semantic_hash": "d4a3858c5a1737bf7ab570690240e5ad"
+  },
+  "NewsFeedSystemDesign/specs/001-newsfeed-openapi-entities/quickstart.md": {
+    "mtime": 1797776674.0111773,
+    "seen": 1798209897.0917578,
+    "ast_hash": "1f30a5c92a5f2bbe975dc539515c6de8",
+    "semantic_hash": "1f30a5c92a5f2bbe975dc539515c6de8"
+  },
+  "NewsFeedSystemDesign/specs/002-feed-publishing-fanout/quickstart.md": {
+    "mtime": 1797778439.062844,
+    "seen": 1798209897.0917609,
+    "ast_hash": "eb6fa70d58a8d1bbfa37054670f26a74",
+    "semantic_hash": "eb6fa70d58a8d1bbfa37054670f26a74"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-analyze/SKILL.md": {
+    "mtime": 1797775310.6419208,
+    "seen": 1798209983.5364258,
+    "ast_hash": "a5a63f0f2f2bf747251374733da6ccaf",
+    "semantic_hash": "a5a63f0f2f2bf747251374733da6ccaf"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-checklist/SKILL.md": {
+    "mtime": 1797775310.722028,
+    "seen": 1798209983.5364306,
+    "ast_hash": "e2e8f917d06ddbf91ee37a840e69f692",
+    "semantic_hash": "e2e8f917d06ddbf91ee37a840e69f692"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-clarify/SKILL.md": {
+    "mtime": 1797775310.6578171,
+    "seen": 1798209983.5364344,
+    "ast_hash": "16f29b5291e043f1cb894164d85e72a7",
+    "semantic_hash": "16f29b5291e043f1cb894164d85e72a7"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-constitution/SKILL.md": {
+    "mtime": 1797775310.668979,
+    "seen": 1798209983.536438,
+    "ast_hash": "441638a35c174c00a3174f003e4edeee",
+    "semantic_hash": "441638a35c174c00a3174f003e4edeee"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-converge/SKILL.md": {
+    "mtime": 1797775310.6857312,
+    "seen": 1798209983.5364418,
+    "ast_hash": "73c22351703d9673122b7288887f87f3",
+    "semantic_hash": "73c22351703d9673122b7288887f87f3"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-implement/SKILL.md": {
+    "mtime": 1797775310.6772954,
+    "seen": 1798209983.536445,
+    "ast_hash": "a30c36a55a40f10d992829999be17c07",
+    "semantic_hash": "a30c36a55a40f10d992829999be17c07"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-plan/SKILL.md": {
+    "mtime": 1797775310.7005527,
+    "seen": 1798209983.5364485,
+    "ast_hash": "71873bf13b6f187cfa07706421f0a822",
+    "semantic_hash": "71873bf13b6f187cfa07706421f0a822"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-specify/SKILL.md": {
+    "mtime": 1797775310.7346542,
+    "seen": 1798209983.5364516,
+    "ast_hash": "2b3710146477e63dec7fc4d2284b0ad8",
+    "semantic_hash": "2b3710146477e63dec7fc4d2284b0ad8"
+  },
+  "NewsFeedSystemDesign/.agents/skills/speckit-tasks/SKILL.md": {
+    "mtime": 1797775310.7453609,
+    "seen": 1798209983.5364544,
+    "ast_hash": "bf2b0edd826eaf99747ea9941998a0ec",
+    "semantic_hash": "bf2b0edd826eaf99747ea9941998a0ec"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-analyze.md": {
+    "mtime": 1797770654.318028,
+    "seen": 1798209983.5364687,
+    "ast_hash": "f95fd5c462087382d173f32057046c58",
+    "semantic_hash": "f95fd5c462087382d173f32057046c58"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-checklist.md": {
+    "mtime": 1797770654.3338258,
+    "seen": 1798209983.5364718,
+    "ast_hash": "c012f1803507d1faf503edbb4b57088b",
+    "semantic_hash": "c012f1803507d1faf503edbb4b57088b"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-clarify.md": {
+    "mtime": 1797770654.3203888,
+    "seen": 1798209983.5364752,
+    "ast_hash": "aa85daabc4058ae8936a54d875b317ef",
+    "semantic_hash": "aa85daabc4058ae8936a54d875b317ef"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-constitution.md": {
+    "mtime": 1797770654.322492,
+    "seen": 1798209983.5364788,
+    "ast_hash": "a3e81cb7a32c4f4aedcbb86a96da4db4",
+    "semantic_hash": "a3e81cb7a32c4f4aedcbb86a96da4db4"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-converge.md": {
+    "mtime": 1797770654.3268247,
+    "seen": 1798209983.5364873,
+    "ast_hash": "8c45c197096afdd777d45bad793c6f69",
+    "semantic_hash": "8c45c197096afdd777d45bad793c6f69"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-implement.md": {
+    "mtime": 1797770654.3246462,
+    "seen": 1798209983.5364904,
+    "ast_hash": "e963e010236807e11e86f5c07826a491",
+    "semantic_hash": "e963e010236807e11e86f5c07826a491"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-plan.md": {
+    "mtime": 1797770654.3289306,
+    "seen": 1798209983.5364933,
+    "ast_hash": "002f5d7171e5cf7df0c4b7168c4f4f82",
+    "semantic_hash": "002f5d7171e5cf7df0c4b7168c4f4f82"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-specify.md": {
+    "mtime": 1797770654.33655,
+    "seen": 1798209983.5364966,
+    "ast_hash": "754657fc66764ddda4d782ef20db1f92",
+    "semantic_hash": "754657fc66764ddda4d782ef20db1f92"
+  },
+  "NewsFeedSystemDesign/.junie/commands/speckit-tasks.md": {
+    "mtime": 1797770654.338739,
+    "seen": 1798209983.5365002,
+    "ast_hash": "246268e09ee2127a4fc86ee5b24dfb60",
+    "semantic_hash": "246268e09ee2127a4fc86ee5b24dfb60"
+  },
+  "NewsFeedSystemDesign/.specify/memory/constitution.md": {
+    "mtime": 1797946856.5242882,
+    "seen": 1798209983.536503,
+    "ast_hash": "f1816a3452bf099a2d55c0f80896d45e",
+    "semantic_hash": "f1816a3452bf099a2d55c0f80896d45e"
+  },
+  "NewsFeedSystemDesign/.specify/templates/checklist-template.md": {
+    "mtime": 1797770654.400491,
+    "seen": 1798209983.5365064,
+    "ast_hash": "5af23404f7e1314e93fab2bcfcfa5c23",
+    "semantic_hash": "5af23404f7e1314e93fab2bcfcfa5c23"
+  },
+  "NewsFeedSystemDesign/.specify/templates/constitution-template.md": {
+    "mtime": 1797770654.3997467,
+    "seen": 1798209983.5365098,
+    "ast_hash": "dcefb6b60e7cb3db2e966977b6f02f18",
+    "semantic_hash": "dcefb6b60e7cb3db2e966977b6f02f18"
+  },
+  "NewsFeedSystemDesign/.specify/templates/plan-template.md": {
+    "mtime": 1797770654.4044912,
+    "seen": 1798209983.5365133,
+    "ast_hash": "311db0670c3d19d2f5b781de97529b79",
+    "semantic_hash": "311db0670c3d19d2f5b781de97529b79"
+  },
+  "NewsFeedSystemDesign/.specify/templates/spec-template.md": {
+    "mtime": 1797770654.4052758,
+    "seen": 1798209983.5365167,
+    "ast_hash": "45ac8538bc1220324c9f0d610145b53f",
+    "semantic_hash": "45ac8538bc1220324c9f0d610145b53f"
+  },
+  "NewsFeedSystemDesign/.specify/templates/tasks-template.md": {
+    "mtime": 1797770654.401191,
+    "seen": 1798209983.5365202,
+    "ast_hash": "f8b4f62d384defa0a559bdbbaacb0540",
+    "semantic_hash": "f8b4f62d384defa0a559bdbbaacb0540"
+  },
+  "NewsFeedSystemDesign/docs/ARCHITECTURE.md": {
+    "mtime": 1798181590.2775187,
+    "seen": 1798209983.5365236,
+    "ast_hash": "744f5b4312c1a0389e6cecee37759e20",
+    "semantic_hash": "744f5b4312c1a0389e6cecee37759e20"
+  },
+  "NewsFeedSystemDesign/specs/001-newsfeed-openapi-entities/checklists/requirements.md": {
+    "mtime": 1797775504.6426678,
+    "seen": 1798209983.536527,
+    "ast_hash": "dc50ff3d91b27f317286a89ededb1a1e",
+    "semantic_hash": "dc50ff3d91b27f317286a89ededb1a1e"
+  },
+  "NewsFeedSystemDesign/specs/001-newsfeed-openapi-entities/data-model.md": {
+    "mtime": 1797776673.2333806,
+    "seen": 1798209983.5365305,
+    "ast_hash": "f31fa3928fd87f6d0efd6ac774b3d556",
+    "semantic_hash": "f31fa3928fd87f6d0efd6ac774b3d556"
+  },
+  "NewsFeedSystemDesign/specs/001-newsfeed-openapi-entities/plan.md": {
+    "mtime": 1797776671.0909631,
+    "seen": 1798209983.536534,
+    "ast_hash": "296993f0fc8472d7e78c120cde6d8e37",
+    "semantic_hash": "296993f0fc8472d7e78c120cde6d8e37"
+  },
+  "NewsFeedSystemDesign/specs/001-newsfeed-openapi-entities/research.md": {
+    "mtime": 1797776672.0911415,
+    "seen": 1798209983.5365424,
+    "ast_hash": "0b3081e955687c9bdb16936fb551ea8e",
+    "semantic_hash": "0b3081e955687c9bdb16936fb551ea8e"
+  },
+  "NewsFeedSystemDesign/specs/001-newsfeed-openapi-entities/spec.md": {
+    "mtime": 1797775844.4159172,
+    "seen": 1798209983.5365462,
+    "ast_hash": "dec97a600bcfaba011fcd0de9f48d9b8",
+    "semantic_hash": "dec97a600bcfaba011fcd0de9f48d9b8"
+  },
+  "NewsFeedSystemDesign/specs/001-newsfeed-openapi-entities/tasks.md": {
+    "mtime": 1797777370.5419393,
+    "seen": 1798209983.5365498,
+    "ast_hash": "d07663c3a08e3604a0c8e6ab1e55fc14",
+    "semantic_hash": "d07663c3a08e3604a0c8e6ab1e55fc14"
+  },
+  "NewsFeedSystemDesign/specs/002-feed-publishing-fanout/checklists/requirements.md": {
+    "mtime": 1797778226.945104,
+    "seen": 1798209983.5365534,
+    "ast_hash": "7ce6c385ef0623cf2bdecf21fdb7164e",
+    "semantic_hash": "7ce6c385ef0623cf2bdecf21fdb7164e"
+  },
+  "NewsFeedSystemDesign/specs/002-feed-publishing-fanout/data-model.md": {
+    "mtime": 1797778439.0338452,
+    "seen": 1798209983.536557,
+    "ast_hash": "c51d7c08689afefd6f9e4573954291ee",
+    "semantic_hash": "c51d7c08689afefd6f9e4573954291ee"
+  },
+  "NewsFeedSystemDesign/specs/002-feed-publishing-fanout/plan.md": {
+    "mtime": 1797778438.9858472,
+    "seen": 1798209983.5365613,
+    "ast_hash": "4a0d55662856d3b9693365c0950837ba",
+    "semantic_hash": "4a0d55662856d3b9693365c0950837ba"
+  },
+  "NewsFeedSystemDesign/specs/002-feed-publishing-fanout/research.md": {
+    "mtime": 1797778439.0078464,
+    "seen": 1798209983.5365703,
+    "ast_hash": "9976e949617a438a1b4b6da189a19b61",
+    "semantic_hash": "9976e949617a438a1b4b6da189a19b61"
+  },
+  "NewsFeedSystemDesign/specs/002-feed-publishing-fanout/spec.md": {
+    "mtime": 1797778392.9636917,
+    "seen": 1798209983.5365736,
+    "ast_hash": "616dd82f8811757ca483cabbbc6a24bf",
+    "semantic_hash": "616dd82f8811757ca483cabbbc6a24bf"
+  },
+  "NewsFeedSystemDesign/specs/002-feed-publishing-fanout/tasks.md": {
+    "mtime": 1797778631.826776,
+    "seen": 1798209983.5365767,
+    "ast_hash": "05af799b79917d58dad596c661eb2c9a",
+    "semantic_hash": "05af799b79917d58dad596c661eb2c9a"
+  },
+  "NewsFeedSystemDesign/specs/003-feed-retrieval-hydration/checklists/requirements.md": {
+    "mtime": 1797780745.7597396,
+    "seen": 1798209983.53658,
+    "ast_hash": "8248272c418d2fb618f10fea67ec8820",
+    "semantic_hash": "8248272c418d2fb618f10fea67ec8820"
+  },
+  "NewsFeedSystemDesign/specs/003-feed-retrieval-hydration/data-model.md": {
+    "mtime": 1797780984.6224573,
+    "seen": 1798209983.5365832,
+    "ast_hash": "2a170ce2135018c65543e316f4b2c5db",
+    "semantic_hash": "2a170ce2135018c65543e316f4b2c5db"
+  },
+  "NewsFeedSystemDesign/specs/003-feed-retrieval-hydration/plan.md": {
+    "mtime": 1797780984.546465,
+    "seen": 1798209983.5365875,
+    "ast_hash": "b22844c4376210ba1f8d7295105182c0",
+    "semantic_hash": "b22844c4376210ba1f8d7295105182c0"
+  },
+  "NewsFeedSystemDesign/specs/003-feed-retrieval-hydration/quickstart.md": {
+    "mtime": 1797780984.6714523,
+    "seen": 1798209983.5365913,
+    "ast_hash": "c7ec0924564959b3904d67c8028838ac",
+    "semantic_hash": "c7ec0924564959b3904d67c8028838ac"
+  },
+  "NewsFeedSystemDesign/specs/003-feed-retrieval-hydration/research.md": {
+    "mtime": 1797780984.5804615,
+    "seen": 1798209983.5365946,
+    "ast_hash": "05b7597cd9cbdcb3f5a6ef5f37a5453a",
+    "semantic_hash": "05b7597cd9cbdcb3f5a6ef5f37a5453a"
+  },
+  "NewsFeedSystemDesign/specs/003-feed-retrieval-hydration/spec.md": {
+    "mtime": 1797780802.775767,
+    "seen": 1798209983.5365982,
+    "ast_hash": "fecf1ca89a25b0f70c797d756a9fc8ff",
+    "semantic_hash": "fecf1ca89a25b0f70c797d756a9fc8ff"
+  },
+  "NewsFeedSystemDesign/specs/003-feed-retrieval-hydration/tasks.md": {
+    "mtime": 1797781166.8961205,
+    "seen": 1798209983.536602,
+    "ast_hash": "0f69675b9b34826a983a05a60c0ca5ea",
+    "semantic_hash": "0f69675b9b34826a983a05a60c0ca5ea"
+  },
+  "NewsFeedSystemDesign/specs/004-testing-suite/checklists/requirements.md": {
+    "mtime": 1797946779.0596437,
+    "seen": 1798209983.5366056,
+    "ast_hash": "8e32b4f09755cb0c5864926d2d99c601",
+    "semantic_hash": "8e32b4f09755cb0c5864926d2d99c601"
+  },
+  "NewsFeedSystemDesign/specs/004-testing-suite/data-model.md": {
+    "mtime": 1797947021.8637064,
+    "seen": 1798209983.536609,
+    "ast_hash": "cdd8a3dfd21ac1e10fad1bd5a245b187",
+    "semantic_hash": "cdd8a3dfd21ac1e10fad1bd5a245b187"
+  },
+  "NewsFeedSystemDesign/specs/004-testing-suite/plan.md": {
+    "mtime": 1797947021.8037074,
+    "seen": 1798209983.5366125,
+    "ast_hash": "437ba4502fc22d87ad57fed9d2bdfe48",
+    "semantic_hash": "437ba4502fc22d87ad57fed9d2bdfe48"
+  },
+  "NewsFeedSystemDesign/specs/004-testing-suite/quickstart.md": {
+    "mtime": 1797947021.9087057,
+    "seen": 1798209983.5366158,
+    "ast_hash": "df37bdbc8592644c71bd7ffc4375f61c",
+    "semantic_hash": "df37bdbc8592644c71bd7ffc4375f61c"
+  },
+  "NewsFeedSystemDesign/specs/004-testing-suite/research.md": {
+    "mtime": 1797947021.8337069,
+    "seen": 1798209983.5366197,
+    "ast_hash": "3b740a1ccadcd7c32f047bb03eb90380",
+    "semantic_hash": "3b740a1ccadcd7c32f047bb03eb90380"
+  },
+  "NewsFeedSystemDesign/specs/004-testing-suite/spec.md": {
+    "mtime": 1797946779.0186443,
+    "seen": 1798209983.5366237,
+    "ast_hash": "1e31581d5fd944a3b5d5ee4331d255ed",
+    "semantic_hash": "1e31581d5fd944a3b5d5ee4331d255ed"
+  },
+  "NewsFeedSystemDesign/specs/004-testing-suite/tasks.md": {
+    "mtime": 1797947086.7757702,
+    "seen": 1798209983.5366259,
+    "ast_hash": "9d0fa83b6c90be2ec4a72a1d60a32063",
+    "semantic_hash": "9d0fa83b6c90be2ec4a72a1d60a32063"
+  },
+  "NewsFeedSystemDesign/specs/005-dev-perf-jwt-auth/checklists/requirements.md": {
+    "mtime": 1797947718.382053,
+    "seen": 1798209983.5366285,
+    "ast_hash": "c2e8e0bf2ee5b43a5b3b2ac4beea545d",
+    "semantic_hash": "c2e8e0bf2ee5b43a5b3b2ac4beea545d"
+  },
+  "NewsFeedSystemDesign/specs/005-dev-perf-jwt-auth/data-model.md": {
+    "mtime": 1797947744.303709,
+    "seen": 1798209983.5366309,
+    "ast_hash": "928844ee98a8391b0f15ed2c804449ed",
+    "semantic_hash": "928844ee98a8391b0f15ed2c804449ed"
+  },
+  "NewsFeedSystemDesign/specs/005-dev-perf-jwt-auth/plan.md": {
+    "mtime": 1797947744.2397075,
+    "seen": 1798209983.5366328,
+    "ast_hash": "8ad20ad64043a5e45e9fe6638bc2c8f3",
+    "semantic_hash": "8ad20ad64043a5e45e9fe6638bc2c8f3"
+  },
+  "NewsFeedSystemDesign/specs/005-dev-perf-jwt-auth/quickstart.md": {
+    "mtime": 1797947744.34871,
+    "seen": 1798209983.536635,
+    "ast_hash": "5bb1a5ee2a2e6218dc5c30a9721bff0f",
+    "semantic_hash": "5bb1a5ee2a2e6218dc5c30a9721bff0f"
+  },
+  "NewsFeedSystemDesign/specs/005-dev-perf-jwt-auth/research.md": {
+    "mtime": 1797947744.2697082,
+    "seen": 1798209983.5366368,
+    "ast_hash": "ff5ecd48af6539efa45d18505f4e3e61",
+    "semantic_hash": "ff5ecd48af6539efa45d18505f4e3e61"
+  },
+  "NewsFeedSystemDesign/specs/005-dev-perf-jwt-auth/spec.md": {
+    "mtime": 1797947718.343052,
+    "seen": 1798209983.536639,
+    "ast_hash": "4bc7239ff86732da986962fee2443e3b",
+    "semantic_hash": "4bc7239ff86732da986962fee2443e3b"
+  },
+  "NewsFeedSystemDesign/specs/005-dev-perf-jwt-auth/tasks.md": {
+    "mtime": 1797947744.390711,
+    "seen": 1798209983.5366414,
+    "ast_hash": "29a6d70a6e6fce1b96c03b4a403c5998",
+    "semantic_hash": "29a6d70a6e6fce1b96c03b4a403c5998"
+  },
+  "NewsFeedSystemDesign/specs/006-real-jwt-auth/checklists/requirements.md": {
+    "mtime": 1798121698.2551217,
+    "seen": 1798209983.5366433,
+    "ast_hash": "3e38ed0db1ba010d089048206c8c3123",
+    "semantic_hash": "3e38ed0db1ba010d089048206c8c3123"
+  },
+  "NewsFeedSystemDesign/specs/006-real-jwt-auth/data-model.md": {
+    "mtime": 1798121779.814473,
+    "seen": 1798209983.5366454,
+    "ast_hash": "581b944c0e9189e9bd65de9577e3ed76",
+    "semantic_hash": "581b944c0e9189e9bd65de9577e3ed76"
+  },
+  "NewsFeedSystemDesign/specs/006-real-jwt-auth/plan.md": {
+    "mtime": 1798121779.73249,
+    "seen": 1798209983.5366473,
+    "ast_hash": "6361bf1948650150bf538de7e2abef51",
+    "semantic_hash": "6361bf1948650150bf538de7e2abef51"
+  },
+  "NewsFeedSystemDesign/specs/006-real-jwt-auth/quickstart.md": {
+    "mtime": 1798121779.8614628,
+    "seen": 1798209983.5366495,
+    "ast_hash": "668d15e8333a53f6777f34388416f594",
+    "semantic_hash": "668d15e8333a53f6777f34388416f594"
+  },
+  "NewsFeedSystemDesign/specs/006-real-jwt-auth/research.md": {
+    "mtime": 1798121779.7744813,
+    "seen": 1798209983.5366516,
+    "ast_hash": "f767428ea2f8822fdcbabd3d84b5973e",
+    "semantic_hash": "f767428ea2f8822fdcbabd3d84b5973e"
+  },
+  "NewsFeedSystemDesign/specs/006-real-jwt-auth/spec.md": {
+    "mtime": 1798121764.6978214,
+    "seen": 1798209983.5366533,
+    "ast_hash": "5722d3d749897ec523515fd0b39e41ff",
+    "semantic_hash": "5722d3d749897ec523515fd0b39e41ff"
+  },
+  "NewsFeedSystemDesign/specs/006-real-jwt-auth/tasks.md": {
+    "mtime": 1798121853.9927921,
+    "seen": 1798209983.5366557,
+    "ast_hash": "55c48a88c3b69222650ef18aa440af68",
+    "semantic_hash": "55c48a88c3b69222650ef18aa440af68"
+  },
+  "NewsFeedSystemDesign/specs/007-sqlite-profile-seed/checklists/requirements.md": {
+    "mtime": 1798128506.7353482,
+    "seen": 1798209983.5366576,
+    "ast_hash": "2912f06e1820a9e09d8d5a8447059a11",
+    "semantic_hash": "2912f06e1820a9e09d8d5a8447059a11"
+  },
+  "NewsFeedSystemDesign/specs/007-sqlite-profile-seed/data-model.md": {
+    "mtime": 1798128521.51769,
+    "seen": 1798209983.5366597,
+    "ast_hash": "7ab283356c61c092c1e81d58df130a2f",
+    "semantic_hash": "7ab283356c61c092c1e81d58df130a2f"
+  },
+  "NewsFeedSystemDesign/specs/007-sqlite-profile-seed/plan.md": {
+    "mtime": 1798176606.091,
+    "seen": 1798209983.5366619,
+    "ast_hash": "1ca44e68f2609c53608efa70cc495341",
+    "semantic_hash": "1ca44e68f2609c53608efa70cc495341"
+  },
+  "NewsFeedSystemDesign/specs/007-sqlite-profile-seed/quickstart.md": {
+    "mtime": 1798128521.5556908,
+    "seen": 1798209983.5366638,
+    "ast_hash": "61a50cfb72d4adeaa4f96613dfe7203b",
+    "semantic_hash": "61a50cfb72d4adeaa4f96613dfe7203b"
+  },
+  "NewsFeedSystemDesign/specs/007-sqlite-profile-seed/research.md": {
+    "mtime": 1798128521.4676888,
+    "seen": 1798209983.536666,
+    "ast_hash": "6af601b2931b0dfee467c2f017a0f5f4",
+    "semantic_hash": "6af601b2931b0dfee467c2f017a0f5f4"
+  },
+  "NewsFeedSystemDesign/specs/007-sqlite-profile-seed/spec.md": {
+    "mtime": 1798176606.095,
+    "seen": 1798209983.5366678,
+    "ast_hash": "adc1619f840e4f37b1b1399fcb65d387",
+    "semantic_hash": "adc1619f840e4f37b1b1399fcb65d387"
+  },
+  "NewsFeedSystemDesign/specs/007-sqlite-profile-seed/tasks.md": {
+    "mtime": 1798176606.083,
+    "seen": 1798209983.5366697,
+    "ast_hash": "172f7fcf489ddd42e8e817b44cec14bd",
+    "semantic_hash": "172f7fcf489ddd42e8e817b44cec14bd"
+  },
+  "NewsFeedSystemDesign/specs/008-db-cursor-pagination/checklists/requirements.md": {
+    "mtime": 1798130112.6845756,
+    "seen": 1798209983.5366716,
+    "ast_hash": "6d2bc13b6bc79d33e5cad0c0818dc8cb",
+    "semantic_hash": "6d2bc13b6bc79d33e5cad0c0818dc8cb"
+  },
+  "NewsFeedSystemDesign/specs/008-db-cursor-pagination/data-model.md": {
+    "mtime": 1798130130.331696,
+    "seen": 1798209983.5366738,
+    "ast_hash": "2d3e2a3120df4c04aa62270698dca07b",
+    "semantic_hash": "2d3e2a3120df4c04aa62270698dca07b"
+  },
+  "NewsFeedSystemDesign/specs/008-db-cursor-pagination/plan.md": {
+    "mtime": 1798130130.2486954,
+    "seen": 1798209983.536676,
+    "ast_hash": "840f3096b1b511f938c2171fd392d4fc",
+    "semantic_hash": "840f3096b1b511f938c2171fd392d4fc"
+  },
+  "NewsFeedSystemDesign/specs/008-db-cursor-pagination/quickstart.md": {
+    "mtime": 1798130130.3896964,
+    "seen": 1798209983.536678,
+    "ast_hash": "8bc0f8481093512c341c419ccee41771",
+    "semantic_hash": "8bc0f8481093512c341c419ccee41771"
+  },
+  "NewsFeedSystemDesign/specs/008-db-cursor-pagination/research.md": {
+    "mtime": 1798130130.2906957,
+    "seen": 1798209983.5366802,
+    "ast_hash": "67857043ab081b01485f3f3f8d7f26cf",
+    "semantic_hash": "67857043ab081b01485f3f3f8d7f26cf"
+  },
+  "NewsFeedSystemDesign/specs/008-db-cursor-pagination/spec.md": {
+    "mtime": 1798130112.6396554,
+    "seen": 1798209983.5366821,
+    "ast_hash": "5661d66a3ff849d2efbaf24f463751e9",
+    "semantic_hash": "5661d66a3ff849d2efbaf24f463751e9"
+  },
+  "NewsFeedSystemDesign/specs/008-db-cursor-pagination/tasks.md": {
+    "mtime": 1798170315.1197984,
+    "seen": 1798209983.536684,
+    "ast_hash": "9acf019575e9ad15af13c9531296c517",
+    "semantic_hash": "9acf019575e9ad15af13c9531296c517"
+  },
+  "NewsFeedSystemDesign/specs/009-cache-feed-timeline/checklists/requirements.md": {
+    "mtime": 1798175050.7171032,
+    "seen": 1798209983.5366862,
+    "ast_hash": "198ec7801d43660a3ed599bbe03757db",
+    "semantic_hash": "198ec7801d43660a3ed599bbe03757db"
+  },
+  "NewsFeedSystemDesign/specs/009-cache-feed-timeline/data-model.md": {
+    "mtime": 1798175138.1850038,
+    "seen": 1798209983.5366883,
+    "ast_hash": "c5ddee476b7c3b9d95dc76534bbfc6db",
+    "semantic_hash": "c5ddee476b7c3b9d95dc76534bbfc6db"
+  },
+  "NewsFeedSystemDesign/specs/009-cache-feed-timeline/plan.md": {
+    "mtime": 1798181877.1645687,
+    "seen": 1798209983.5366905,
+    "ast_hash": "df664d12408191684ea18b7514d816c2",
+    "semantic_hash": "df664d12408191684ea18b7514d816c2"
+  },
+  "NewsFeedSystemDesign/specs/009-cache-feed-timeline/quickstart.md": {
+    "mtime": 1798181723.9831316,
+    "seen": 1798209983.5366924,
+    "ast_hash": "ce00302a8f517110212cab404901a826",
+    "semantic_hash": "ce00302a8f517110212cab404901a826"
+  },
+  "NewsFeedSystemDesign/specs/009-cache-feed-timeline/research.md": {
+    "mtime": 1798181723.9821317,
+    "seen": 1798209983.5366945,
+    "ast_hash": "8351feaf1acb066a1a58878fb4177b97",
+    "semantic_hash": "8351feaf1acb066a1a58878fb4177b97"
+  },
+  "NewsFeedSystemDesign/specs/009-cache-feed-timeline/spec.md": {
+    "mtime": 1798175050.7121034,
+    "seen": 1798209983.5366967,
+    "ast_hash": "7fc8cd2e8623cd23f49e40dcbc39c00e",
+    "semantic_hash": "7fc8cd2e8623cd23f49e40dcbc39c00e"
+  },
+  "NewsFeedSystemDesign/specs/009-cache-feed-timeline/tasks.md": {
+    "mtime": 1798181877.1665688,
+    "seen": 1798209983.5366986,
+    "ast_hash": "4092bf344c34e6f040eba86a9d2543be",
+    "semantic_hash": "4092bf344c34e6f040eba86a9d2543be"
+  }
+}
