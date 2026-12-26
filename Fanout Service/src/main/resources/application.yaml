@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: Fanout Service
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  neo4j:
+    uri: ${SPRING_NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${SPRING_NEO4J_AUTHENTICATION_USERNAME:neo4j}
+      password: ${SPRING_NEO4J_AUTHENTICATION_PASSWORD:}
+  data:
+    neo4j:
+      database: ${SPRING_NEO4J_DATABASE:neo4j}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/newsfeed}
+    username: ${SPRING_DATASOURCE_USERNAME:newsfeed_readonly}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 10s
+          max-retries: 3
+
+fanout:
+  rabbitmq:
+    post-published-queue: ${FANOUT_POST_PUBLISHED_QUEUE:fanout.post-published}
+    post-published-dead-letter-queue: ${FANOUT_POST_PUBLISHED_DLQ:fanout.post-published.dlq}
+    delivery-queue: ${FANOUT_DELIVERY_QUEUE:fanout.delivery}
+    delivery-dead-letter-queue: ${FANOUT_DELIVERY_DLQ:fanout.delivery.dlq}
+    confirm-timeout: ${FANOUT_RABBITMQ_CONFIRM_TIMEOUT:5s}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
