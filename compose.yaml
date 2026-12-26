@@ -1,0 +1,39 @@
+services:
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./volumes/redis:/data
+
+  neo4j:
+    image: neo4j:latest
+    environment:
+      NEO4J_AUTH: neo4j/fanout-local-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - ./volumes/neo4j/data:/data
+      - ./volumes/neo4j/logs:/logs
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: newsfeed
+      POSTGRES_USER: newsfeed_readonly
+      POSTGRES_PASSWORD: fanout-local-postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql
+
+  rabbitmq:
+    image: rabbitmq:latest
+    environment:
+      RABBITMQ_DEFAULT_USER: fanout
+      RABBITMQ_DEFAULT_PASS: fanout-local-rabbitmq
+    ports:
+      - "5672:5672"
+    volumes:
+      - ./volumes/rabbitmq:/var/lib/rabbitmq

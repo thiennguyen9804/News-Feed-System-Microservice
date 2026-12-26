@@ -80,11 +80,11 @@ News-Feed-Fanout-Service/
 +-- pom.xml                                               # add shared Redis integration
 +-- src/main/resources/application.yaml                  # Redis connection/cache settings
 +-- src/main/java/com/example/fanout_service/
-¦   +-- api/PostPublishedController.java                 # internal REST handoff
-¦   +-- config/RedisCacheConfiguration.java               # cache names/serialization/TTL
-¦   +-- identity/                                         # cache-aside user and settings reads
-¦   +-- application/FanoutApplicationService.java         # unchanged fanout decision flow
-¦   +-- messaging/PostPublishedRabbitListener.java        # existing input remains supported
+|   +-- api/PostPublishedController.java                 # internal REST handoff
+|   +-- config/RedisCacheConfiguration.java               # cache names/serialization/TTL
+|   +-- identity/                                         # cache-aside user and settings reads
+|   +-- application/FanoutApplicationService.java         # unchanged fanout decision flow
+|   +-- messaging/PostPublishedRabbitListener.java        # existing input remains supported
 +-- src/test/java/com/example/fanout_service/             # no new tests without authorization
 ```
 

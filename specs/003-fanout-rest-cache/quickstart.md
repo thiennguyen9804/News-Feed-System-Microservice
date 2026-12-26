@@ -65,3 +65,7 @@ Then verify these scenarios against the running dependencies:
 ## Operational Behavior
 
 Redis is a performance dependency, not the source of truth. Cache failures are logged and fall back to PostgreSQL. A PostgreSQL or RabbitMQ failure during an HTTP handoff is returned as a retryable failure; a retry may repeat tasks already confirmed before the failure, so the external delivery worker must keep its feed write idempotent.
+
+Identity cache keys use the versioned user and settings namespaces in
+[data-model.md](data-model.md). `FANOUT_IDENTITY_CACHE_TTL` defaults to `PT1H`.
+A cache write failure does not discard a successful PostgreSQL result.
