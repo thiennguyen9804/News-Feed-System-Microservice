@@ -1,6 +1,6 @@
-[submodule "NewsFeedSystemDesign"]
-	path = News-Feed-System-Modulith
-	url = https://github.com/thiennguyen9804/NewsFeedSystemDesign
 [submodule "News-Feed-Fanout-Service"]
 	path = News-Feed-Fanout-Service
 	url = https://github.com/thiennguyen9804/News-Feed-Fanout-Service.git
+[submodule "News-Feed-System-Modulith"]
+	path = News-Feed-System-Modulith
+	url = https://github.com/thiennguyen9804/News-Feed-System-Modulith.git
