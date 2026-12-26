@@ -18,9 +18,15 @@ This graph shape is a service read contract. The feature assumes the supplied
 Neo4j graph is populated and current; it does not migrate or synchronize the
 monolith's relational `relationships` table.
 
-## UserSettings (MySQL)
+## User and UserSettings (PostgreSQL)
 
-The read model mirrors the existing `UserSettingsEntity` semantics:
+The schema follows `UserEntity` and `UserSettingsEntity` in the Modulith. Under
+the snake-case physical naming strategy, `users` contains `id`, `username`, and
+`avatar_url`; `user_settings` contains `user_id` and `visibility`. The settings
+collections use `user_settings_muted_user_ids(user_id, muted_user_ids)` and
+`user_settings_blocked_user_ids(user_id, blocked_user_ids)`.
+
+The settings read model mirrors the existing `UserSettingsEntity` semantics:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
@@ -29,7 +35,7 @@ The read model mirrors the existing `UserSettingsEntity` semantics:
 | `blocked_user_ids` | set of strings | No | Authors blocked by the recipient |
 | `visibility` | string | No | Recipient visibility; defaults to `public` |
 
-The service-owned mapping must match the supplied MySQL schema. Fanout Service
+The service-owned mapping must match the supplied PostgreSQL schema. Fanout Service
 uses read-only credentials and performs no DDL. A missing settings row allows
 the recipient, matching the current monolith behavior.
 
@@ -50,7 +56,7 @@ and timeline writes.
 1. Read incoming follower count for `author_id` from Neo4j.
 2. If count meets the configured celebrity threshold, create no push work.
 3. Otherwise read follower IDs from Neo4j.
-4. Read settings for those IDs from MySQL in bounded batches.
+4. Read settings for those IDs from PostgreSQL in bounded batches.
 5. Exclude a recipient when the author appears in their muted or blocked set,
    or their visibility equals `private`, ignoring case.
 6. Treat a recipient with no settings row as eligible.

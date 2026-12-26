@@ -7,7 +7,7 @@
 ## Summary
 
 Change Fanout Service's relationship and recipient-preference reads to Neo4j
-and MySQL, and make its RabbitMQ boundary producer-only for per-recipient
+and PostgreSQL, and make its RabbitMQ boundary producer-only for per-recipient
 delivery messages. A separate fanout worker consumes delivery messages and
 performs feed writes. Keep existing fanout rules and RabbitMQ payloads. No
 monolith code or schema changes are included.
@@ -15,7 +15,8 @@ monolith code or schema changes are included.
 Repository inspection found the monolith currently maps relationships and user
 settings through JPA; no Neo4j relationship model or synchronization path exists
 in source. This plan therefore assumes Neo4j is already populated and current.
-The Neo4j graph contract is defined in this feature's contracts and must be
+The PostgreSQL source must contain current user/settings data before cutover. Migration and ongoing writer ownership are external prerequisites; Fanout Service does not copy or synchronize this data.
+Neo4j graph contract is defined in this feature's contracts and must be
 verified against the supplied data before implementation.
 
 ## Technical Context
@@ -23,15 +24,15 @@ verified against the supplied data before implementation.
 **Language/Version**: Java 25.
 
 **Primary Dependencies**: Spring Boot 4.2.1; Spring Data Neo4j; Spring Data JPA;
-MySQL Connector/J; existing Spring AMQP/RabbitMQ and Actuator dependencies.
+PostgreSQL JDBC driver; existing Spring AMQP/RabbitMQ and Actuator dependencies.
 
-**Storage**: Read Neo4j relationship nodes/edges and MySQL `user_settings` data.
+**Storage**: Read Neo4j relationship nodes/edges and PostgreSQL `user_settings` data.
 Both connections use read-only service credentials. Fanout Service does not
 write to either store. Redis is not used for these reads.
 
 **Testing**: Existing Maven/JUnit 5 suite; unit tests for decision and mapping
 behavior, plus integration tests against the user's Compose-provided Neo4j,
-MySQL, and RabbitMQ.
+PostgreSQL, and RabbitMQ.
 
 **Target Platform**: Existing Java service runtime and user-provided Compose
 environment.
@@ -74,7 +75,7 @@ and approved before implementation.*
   implementation review. The owning contexts remain the only writers.
 - **V. Verifiable Quality and Operations**: Pass with tests for parity,
   missing settings, connection failures, retry behavior, and readiness for
-  RabbitMQ, Neo4j, and MySQL.
+  RabbitMQ, Neo4j, and PostgreSQL.
 
 **Gate status**: The user-mandated exception is justified and documented.
 Implementation review must record it and confirm that Neo4j has the schema and
@@ -83,7 +84,7 @@ current relationship data described by the contract.
 **Approval record**: The feature requester explicitly approved the scoped,
 read-only cross-context access exception in conversation on 2026-12-25. Scope:
 Fanout Service reads relationships from Neo4j and recipient settings from
-MySQL. No cross-context writes, DDL, data synchronization, or monolith edits
+PostgreSQL. No cross-context writes, DDL, data synchronization, or monolith edits
 are approved.
 
 ## Project Structure
@@ -98,20 +99,20 @@ specs/002-fanout-direct-data-access/
 ├── quickstart.md
 └── contracts/
     ├── neo4j-relationship-read.md
-    ├── mysql-user-settings-read.md
+    ├── postgresql-user-settings-read.md
     └── fanout-decision.md
 ```
 
 ### Source Code
 
 ```text
-Fanout Service/
+News-Feed-Fanout-Service/
 ├── pom.xml
 ├── src/main/resources/application.yaml
 ├── src/main/java/com/example/fanout_service/
 │   ├── application/             # Existing fanout decision logic
 │   ├── graph/                   # Read-only Neo4j relationship adapter
-│   ├── identity/                # Read-only MySQL user-settings model/repository
+│   ├── identity/                # Read-only PostgreSQL user-settings model/repository
 │   ├── messaging/               # Existing RabbitMQ event and delivery adapters
 │   ├── ports/                   # Remove graph/user/feed-write HTTP clients
 │   └── health/                  # Dependency readiness
@@ -123,7 +124,7 @@ Fanout Service/
 ```
 
 `NewsFeedSystemDesign/` is intentionally absent from the source-change scope.
-The monolith's existing `relationships` MySQL table does not populate Neo4j by
+The monolith's existing `relationships` PostgreSQL table does not populate Neo4j by
 itself. Neo4j data ownership and synchronization are external prerequisites,
 not work in this feature. Fanout Service publishes recipient delivery messages
 only. The separate fanout-worker repository owns delivery-queue consumption and
@@ -136,7 +137,7 @@ read model/repository for `user_settings`; do not share monolith entity classes.
 ## Post-Design Constitution Check
 
 - **Domain/data ownership**: Direct reads remain an explicit, user-requested
-  exception. Neo4j and MySQL accounts are read-only; no store writes, DDL, or
+  exception. Neo4j and PostgreSQL accounts are read-only; no store writes, DDL, or
   monolith edits are planned. Record the exception in implementation review.
 - **Compatibility**: Event and delivery payloads and notification handling
   remain unchanged. Fanout Service does not perform feed writes; the separate
@@ -151,4 +152,4 @@ read model/repository for `user_settings`; do not share monolith entity classes.
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|--------------------------------------|
-| Direct read-only access to Social Graph and Identity data (Constitution I and IV) | User explicitly requires Fanout Service to query Neo4j and MySQL without service calls for these reads. Read-only accounts preserve single-writer ownership. | Internal service APIs are rejected by the requested no-service-request constraint. The exception requires architecture approval before implementation. |
+| Direct read-only access to Social Graph and Identity data (Constitution I and IV) | User explicitly requires Fanout Service to query Neo4j and PostgreSQL without service calls for these reads. Read-only accounts preserve single-writer ownership. | Internal service APIs are rejected by the requested no-service-request constraint. The exception requires architecture approval before implementation. |

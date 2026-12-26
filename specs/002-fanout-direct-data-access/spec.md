@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "I want the fanout service connect to neo4j to get relationship and query mysql for user data, not request to another service"
+**Input**: User description: "I want the fanout service connect to neo4j to get relationship and query postgresql for user data, not request to another service"
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -85,7 +85,7 @@ recipient IDs and delivery payloads.
 - The author has no followers or the relationship query returns no records.
 - A user has no preference row; preserve the existing default eligibility.
 - A relationship or settings query returns incomplete data or fails mid-read.
-- Neo4j and MySQL contain inconsistent or stale data.
+- Neo4j and PostgreSQL contain inconsistent or stale data.
 - A celebrity threshold changes while a post event is being processed.
 - A post event is redelivered after a partial fanout attempt.
 
@@ -97,7 +97,7 @@ recipient IDs and delivery payloads.
   follower information directly from Neo4j, without making a request to another
   service for those reads.
 - **FR-002**: Fanout Service MUST obtain recipient settings directly from
-  MySQL, without making a request to another service for those reads.
+  PostgreSQL, without making a request to another service for those reads.
 - **FR-003**: Relationship reads MUST preserve the existing celebrity threshold
   and follower-selection behavior.
 - **FR-004**: User-setting reads MUST preserve existing mute, block, and
@@ -108,7 +108,7 @@ recipient IDs and delivery payloads.
 - **FR-006**: Database read failures MUST be surfaced as processing failures;
   the service MUST NOT substitute empty followers, eligible recipients, or
   successful processing when a required read fails.
-- **FR-007**: This feature MUST use read-only access to Neo4j and MySQL and MUST
+- **FR-007**: This feature MUST use read-only access to Neo4j and PostgreSQL and MUST
   NOT change data in either source.
 - **FR-008**: The feature MUST NOT change public APIs, local notifications,
   timeline cache semantics, or event payloads. Fanout Service MUST NOT perform
@@ -150,15 +150,15 @@ recipient IDs and delivery payloads.
 
 ## Assumptions
 
-- Neo4j contains current relationship and follower-count data, and MySQL
+- Neo4j contains current relationship and follower-count data, and PostgreSQL
   contains user settings matching the existing fanout rules. Data ingestion and
   synchronization into those stores are outside this feature.
 - Fanout Service receives the existing `PostPublished` event and publishes the
   existing delivery messages. A separate fanout worker consumes those messages
   and owns feed writes; this service does not call a feed-write endpoint.
-- Fanout Service receives separate read-only credentials for Neo4j and MySQL.
+- Fanout Service receives separate read-only credentials for Neo4j and PostgreSQL.
   Credentials are supplied at runtime and are not stored in source control.
-- The user explicitly selected Neo4j and MySQL for these reads. This creates a
+- The user explicitly selected Neo4j and PostgreSQL for these reads. This creates a
   cross-context data-access exception to Constitution Principle IV; reviewers
   must approve the exception before implementation.
 - Existing fanout code and tests define threshold, filtering, and delivery

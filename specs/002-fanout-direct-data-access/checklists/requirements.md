@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Neo4j and MySQL are user-mandated source constraints. The specification
+- Neo4j and PostgreSQL are user-mandated source constraints. The specification
   limits access to reads and documents the required Constitution Principle IV
   exception approval before implementation.

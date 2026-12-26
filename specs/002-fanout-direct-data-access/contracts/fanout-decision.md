@@ -6,7 +6,7 @@ not change.
 1. Use the Neo4j contract to determine celebrity status. The threshold remains
    configurable and defaults to `10000`; `count >= threshold` skips push fanout.
 2. For a non-celebrity author, read follower IDs from Neo4j.
-3. Use the MySQL contract to filter candidate recipients.
+3. Use the PostgreSQL contract to filter candidate recipients.
 4. Publish one unchanged `FanoutPostToUser` message per eligible recipient to
    the delivery queue for the separate fanout worker.
 5. If a required read or publish fails, fail event processing so configured
