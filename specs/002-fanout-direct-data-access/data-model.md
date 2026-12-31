@@ -5,9 +5,9 @@ settings. It does not create or write domain data.
 
 ## User and Follows Relationship (Neo4j)
 
-| Element | Fields | Meaning |
-| --- | --- | --- |
-| `User` node | `id: string` | Identity referenced by a relationship |
+| Element                | Fields                                | Meaning                                |
+|------------------------|---------------------------------------|----------------------------------------|
+| `User` node            | `id: string`                          | Identity referenced by a relationship  |
 | `FOLLOWS` relationship | follower node -> followed-author node | A follower's relationship to an author |
 
 The author is celebrity when the number of incoming `FOLLOWS` relationships is
@@ -28,12 +28,12 @@ collections use `user_settings_muted_user_ids(user_id, muted_user_ids)` and
 
 The settings read model mirrors the existing `UserSettingsEntity` semantics:
 
-| Field | Type | Required | Meaning |
-| --- | --- | --- | --- |
-| `user_id` | string | Yes | Recipient ID and settings-row key |
-| `muted_user_ids` | set of strings | No | Authors muted by the recipient |
-| `blocked_user_ids` | set of strings | No | Authors blocked by the recipient |
-| `visibility` | string | No | Recipient visibility; defaults to `public` |
+| Field              | Type           | Required | Meaning                                    |
+|--------------------|----------------|----------|--------------------------------------------|
+| `user_id`          | string         | Yes      | Recipient ID and settings-row key          |
+| `muted_user_ids`   | set of strings | No       | Authors muted by the recipient             |
+| `blocked_user_ids` | set of strings | No       | Authors blocked by the recipient           |
+| `visibility`       | string         | No       | Recipient visibility; defaults to `public` |
 
 The service-owned mapping must match the supplied PostgreSQL schema. Fanout Service
 uses read-only credentials and performs no DDL. A missing settings row allows

@@ -15,7 +15,6 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
         </processorPath>
         <module name="NewsFeedSystemDesign (1)" />
-        <module name="fanout_service" />
       </profile>
       <profile name="Annotation profile for NewsFeedSystemDesign" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -26,6 +25,16 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
         </processorPath>
         <module name="NewsFeedSystemDesign" />
+      </profile>
+      <profile name="Annotation profile for fanout_service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="fanout_service" />
       </profile>
     </annotationProcessing>
   </component>

@@ -19,18 +19,31 @@ verify they fail against the missing behavior.
 **Purpose**: Configure the existing Fanout Service for RabbitMQ and the
 documented private-port contract. Monolith providers are out of scope.
 
-- [X] T001 Add environment-backed RabbitMQ and private-port connection settings in `Fanout Service/src/main/resources/application.yaml`; do not commit credentials.
-- [X] T002 Declare durable `PostPublished` and `FanoutPostToUser` queues and JSON message conversion in `Fanout Service/src/main/java/com/example/fanout_service/config/FanoutRabbitConfiguration.java`.
+- [X] T001 Add environment-backed RabbitMQ and private-port connection settings in
+  `Fanout Service/src/main/resources/application.yaml`; do not commit credentials.
+- [X] T002 Declare durable `PostPublished` and `FanoutPostToUser` queues and JSON message conversion in
+  `Fanout Service/src/main/java/com/example/fanout_service/config/FanoutRabbitConfiguration.java`.
 
 ## Phase 2: Foundational
 
 **Purpose**: Establish the message and private-port boundaries required by
 both P1 stories.
 
-- [X] T003 Create `PostPublishedMessage.java` in `Fanout Service/src/main/java/com/example/fanout_service/messaging/`; preserve required fields and types from `data-model.md`: `PostPublished.event_id`, `PostPublished.post_id`, `PostPublished.author_id`, and `PostPublished.created_at`.
-- [ ] T004 Add authenticated private handlers for social-graph, eligible-recipient, and feed-write operations in `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/internal/FanoutInternalController.java`; map IDs and timestamps to `data-model.md`: `PostPublished.author_id`, `FanoutPostToUser.post_id`, `FanoutPostToUser.recipient_id`, `FanoutPostToUser.created_at`, `TimelineEntry.post_id`, and `TimelineEntry.created_at`.
-- [ ] T005 Restrict the private fanout routes to service credentials in `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/internal/FanoutInternalSecurityConfig.java`; read credentials from runtime configuration.
-- [X] T006 Implement typed HTTP clients for `SocialGraphPort`, `UserQueryPort`, and `FeedWritePort` in `Fanout Service/src/main/java/com/example/fanout_service/ports/FanoutPortClients.java`; preserve request fields from `data-model.md`: `FanoutPostToUser.post_id`, `FanoutPostToUser.recipient_id`, `FanoutPostToUser.created_at`, `TimelineEntry.post_id`, and `TimelineEntry.created_at`.
+- [X] T003 Create `PostPublishedMessage.java` in `Fanout Service/src/main/java/com/example/fanout_service/messaging/`;
+  preserve required fields and types from `data-model.md`: `PostPublished.event_id`, `PostPublished.post_id`,
+  `PostPublished.author_id`, and `PostPublished.created_at`.
+- [ ] T004 Add authenticated private handlers for social-graph, eligible-recipient, and feed-write operations in
+  `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/internal/FanoutInternalController.java`; map
+  IDs and timestamps to `data-model.md`: `PostPublished.author_id`, `FanoutPostToUser.post_id`,
+  `FanoutPostToUser.recipient_id`, `FanoutPostToUser.created_at`, `TimelineEntry.post_id`, and
+  `TimelineEntry.created_at`.
+- [ ] T005 Restrict the private fanout routes to service credentials in
+  `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/edge/internal/FanoutInternalSecurityConfig.java`;
+  read credentials from runtime configuration.
+- [X] T006 Implement typed HTTP clients for `SocialGraphPort`, `UserQueryPort`, and `FeedWritePort` in
+  `Fanout Service/src/main/java/com/example/fanout_service/ports/FanoutPortClients.java`; preserve request fields from
+  `data-model.md`: `FanoutPostToUser.post_id`, `FanoutPostToUser.recipient_id`, `FanoutPostToUser.created_at`,
+  `TimelineEntry.post_id`, and `TimelineEntry.created_at`.
 
 **Checkpoint**: Fanout Service can make typed calls to the documented private
 contract without direct cross-service database or cache access. The monolith
@@ -47,15 +60,25 @@ feed-write calls with the monolith baseline.
 
 ### Tests for User Story 1
 
-- [X] T007 [P] [US1] Add decision tests for ordinary authors, celebrity authors, and filtered followers in `Fanout Service/src/test/java/com/example/fanout_service/application/FanoutApplicationServiceTest.java`.
-- [X] T008 [P] [US1] Add request/response contract tests for all three private port clients in `Fanout Service/src/test/java/com/example/fanout_service/ports/FanoutPortClientsContractTest.java`.
-- [X] T009 [P] [US1] Add delivery-worker tests for recipient mapping and downstream write failures in `Fanout Service/src/test/java/com/example/fanout_service/messaging/FanoutPostToUserListenerTest.java`.
+- [X] T007 [P] [US1] Add decision tests for ordinary authors, celebrity authors, and filtered followers in
+  `Fanout Service/src/test/java/com/example/fanout_service/application/FanoutApplicationServiceTest.java`.
+- [X] T008 [P] [US1] Add request/response contract tests for all three private port clients in
+  `Fanout Service/src/test/java/com/example/fanout_service/ports/FanoutPortClientsContractTest.java`.
+- [X] T009 [P] [US1] Add delivery-worker tests for recipient mapping and downstream write failures in
+  `Fanout Service/src/test/java/com/example/fanout_service/messaging/FanoutPostToUserListenerTest.java`.
 
 ### Implementation for User Story 1
 
-- [X] T010 [US1] Implement celebrity checks, follower lookup, and recipient filtering in `Fanout Service/src/main/java/com/example/fanout_service/application/FanoutApplicationService.java`; map `PostPublished.author_id` and `PostPublished.post_id` as defined in `data-model.md#postpublished`.
-- [X] T011 [US1] Create `FanoutPostToUserMessage.java` and the `FanoutTaskPublisher` port with its RabbitMQ implementation; preserve `FanoutPostToUser.post_id`, `FanoutPostToUser.recipient_id`, and `FanoutPostToUser.created_at` from `data-model.md#fanoutposttouser`.
-- [X] T012 [US1] Implement `FanoutPostToUserListener.java` in `Fanout Service/src/main/java/com/example/fanout_service/messaging/` to call the feed-write client; map `FanoutPostToUser.post_id`, `FanoutPostToUser.recipient_id`, and `FanoutPostToUser.created_at` from `data-model.md#fanoutposttouser`.
+- [X] T010 [US1] Implement celebrity checks, follower lookup, and recipient filtering in
+  `Fanout Service/src/main/java/com/example/fanout_service/application/FanoutApplicationService.java`; map
+  `PostPublished.author_id` and `PostPublished.post_id` as defined in `data-model.md#postpublished`.
+- [X] T011 [US1] Create `FanoutPostToUserMessage.java` and the `FanoutTaskPublisher` port with its RabbitMQ
+  implementation; preserve `FanoutPostToUser.post_id`, `FanoutPostToUser.recipient_id`, and
+  `FanoutPostToUser.created_at` from `data-model.md#fanoutposttouser`.
+- [X] T012 [US1] Implement `FanoutPostToUserListener.java` in
+  `Fanout Service/src/main/java/com/example/fanout_service/messaging/` to call the feed-write client; map
+  `FanoutPostToUser.post_id`, `FanoutPostToUser.recipient_id`, and `FanoutPostToUser.created_at` from
+  `data-model.md#fanoutposttouser`.
 
 **Checkpoint**: Unit and private-port contract tests prove the extracted
 decision and delivery paths match existing behavior.
@@ -71,14 +94,26 @@ feed API contracts remain unchanged.
 
 ### Tests for User Story 2
 
-- [ ] T013 [P] [US2] Add a relay contract test for the four required event fields in `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/fanout/PostPublishedRabbitRelayTest.java`; cite `data-model.md#postpublished` fields `PostPublished.event_id`, `PostPublished.post_id`, `PostPublished.author_id`, and `PostPublished.created_at`.
-- [ ] T014 [P] [US2] Add a regression test proving the local `PostPublished` event still reaches notification logging in `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/notification/NotificationListenerTest.java`.
-- [ ] T015 [P] [US2] Add a public contract regression test for `/v1/me/feed` in `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/contracts/PublicFeedApiCompatibilityTest.java`; verify `NewsFeedSystemDesign/contracts/openapi.yaml` remains unchanged.
+- [ ] T013 [P] [US2] Add a relay contract test for the four required event fields in
+  `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/fanout/PostPublishedRabbitRelayTest.java`;
+  cite `data-model.md#postpublished` fields `PostPublished.event_id`, `PostPublished.post_id`,
+  `PostPublished.author_id`, and `PostPublished.created_at`.
+- [ ] T014 [P] [US2] Add a regression test proving the local `PostPublished` event still reaches notification logging in
+  `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/notification/NotificationListenerTest.java`.
+- [ ] T015 [P] [US2] Add a public contract regression test for `/v1/me/feed` in
+  `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/contracts/PublicFeedApiCompatibilityTest.java`;
+  verify `NewsFeedSystemDesign/contracts/openapi.yaml` remains unchanged.
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Implement `PostPublishedRabbitRelay.java` in `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/fanout/` using Spring Modulith's persistent event-publication registry and RabbitMQ publisher confirms; serialize `PostPublished.event_id`, `PostPublished.post_id`, `PostPublished.author_id`, and `PostPublished.created_at` from `data-model.md#postpublished`.
-- [X] T017 [US2] Implement `PostPublishedRabbitListener.java` in `Fanout Service/src/main/java/com/example/fanout_service/messaging/` to deserialize the unchanged event and invoke the application service; map `PostPublished.event_id`, `PostPublished.post_id`, `PostPublished.author_id`, and `PostPublished.created_at` from `data-model.md#postpublished`.
+- [ ] T016 [US2] Implement `PostPublishedRabbitRelay.java` in
+  `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/fanout/` using Spring Modulith's
+  persistent event-publication registry and RabbitMQ publisher confirms; serialize `PostPublished.event_id`,
+  `PostPublished.post_id`, `PostPublished.author_id`, and `PostPublished.created_at` from `data-model.md#postpublished`.
+- [X] T017 [US2] Implement `PostPublishedRabbitListener.java` in
+  `Fanout Service/src/main/java/com/example/fanout_service/messaging/` to deserialize the unchanged event and invoke the
+  application service; map `PostPublished.event_id`, `PostPublished.post_id`, `PostPublished.author_id`, and
+  `PostPublished.created_at` from `data-model.md#postpublished`.
 
 **Checkpoint**: The monolith still publishes the same local event for
 Notification, while Fanout Service receives its unchanged RabbitMQ payload.
@@ -94,14 +129,24 @@ delivery of every eligible task.
 
 ### Tests for User Story 3
 
-- [ ] T018 [P] [US3] Add repeated-append tests to `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/feed/FeedWriteServiceTest.java`; verify `TimelineEntry.post_id`, `TimelineEntry.created_at`, `CachedTimeline.ownerId`, and `CachedTimeline.entries` constraints in `data-model.md#timelineentry-and-cachedtimeline`.
-- [ ] T019 [P] [US3] Add RabbitMQ redelivery, partial-handoff, and downstream-retry integration tests in `Fanout Service/src/test/java/com/example/fanout_service/messaging/FanoutDeliveryRetryIntegrationTest.java`.
+- [ ] T018 [P] [US3] Add repeated-append tests to
+  `NewsFeedSystemDesign/src/test/java/com/example/newsfeedsystemdesign/modules/feed/FeedWriteServiceTest.java`; verify
+  `TimelineEntry.post_id`, `TimelineEntry.created_at`, `CachedTimeline.ownerId`, and `CachedTimeline.entries`
+  constraints in `data-model.md#timelineentry-and-cachedtimeline`.
+- [ ] T019 [P] [US3] Add RabbitMQ redelivery, partial-handoff, and downstream-retry integration tests in
+  `Fanout Service/src/test/java/com/example/fanout_service/messaging/FanoutDeliveryRetryIntegrationTest.java`.
 
 ### Implementation for User Story 3
 
-- [ ] T020 [US3] Make repeated `(ownerId, postId)` updates idempotent in `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/FeedWritePort.java` while preserving atomic sorting and cap behavior; use `TimelineEntry.post_id`, `TimelineEntry.created_at`, `CachedTimeline.ownerId`, and `CachedTimeline.entries` from `data-model.md#timelineentry-and-cachedtimeline`.
-- [X] T021 [US3] Configure publisher confirms, consumer acknowledgement-after-handoff, and bounded retry behavior in `Fanout Service/src/main/java/com/example/fanout_service/config/FanoutRabbitConfiguration.java`.
-- [ ] T022 [US3] Remove the local fanout event handlers from `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/fanout/FanoutOrchestrator.java` after parity and retry tests pass; keep `NotificationListener` active and ensure only Fanout Service consumes fanout work.
+- [ ] T020 [US3] Make repeated `(ownerId, postId)` updates idempotent in
+  `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/FeedWritePort.java` while preserving
+  atomic sorting and cap behavior; use `TimelineEntry.post_id`, `TimelineEntry.created_at`, `CachedTimeline.ownerId`,
+  and `CachedTimeline.entries` from `data-model.md#timelineentry-and-cachedtimeline`.
+- [X] T021 [US3] Configure publisher confirms, consumer acknowledgement-after-handoff, and bounded retry behavior in
+  `Fanout Service/src/main/java/com/example/fanout_service/config/FanoutRabbitConfiguration.java`.
+- [ ] T022 [US3] Remove the local fanout event handlers from
+  `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/fanout/FanoutOrchestrator.java` after
+  parity and retry tests pass; keep `NotificationListener` active and ensure only Fanout Service consumes fanout work.
 
 **Checkpoint**: Replayed events produce no duplicate timeline entries, transient
 failures retry, and the monolith no longer runs fanout after cutover.
@@ -111,8 +156,11 @@ failures retry, and the monolith no longer runs fanout after cutover.
 **Purpose**: Verify operational signals, regression behavior, and the documented
 run path.
 
-- [X] T023 Add structured RabbitMQ delivery/failure logs and a readiness health indicator in `Fanout Service/pom.xml`, `Fanout Service/src/main/resources/application.yaml`, and `Fanout Service/src/main/java/com/example/fanout_service/health/FanoutReadinessHealthIndicator.java`.
-- [ ] T024 Run both Maven test suites and the scenarios in `specs/001-fanout-service-extraction/quickstart.md` with JDK 25; verify `Fanout Service/pom.xml` and `NewsFeedSystemDesign/pom.xml` remain on the required Java version.
+- [X] T023 Add structured RabbitMQ delivery/failure logs and a readiness health indicator in `Fanout Service/pom.xml`,
+  `Fanout Service/src/main/resources/application.yaml`, and
+  `Fanout Service/src/main/java/com/example/fanout_service/health/FanoutReadinessHealthIndicator.java`.
+- [ ] T024 Run both Maven test suites and the scenarios in `specs/001-fanout-service-extraction/quickstart.md` with JDK
+  25; verify `Fanout Service/pom.xml` and `NewsFeedSystemDesign/pom.xml` remain on the required Java version.
 
 ## Dependencies & Execution Order
 
@@ -191,8 +239,7 @@ Task: T019 retry integration tests in FanoutDeliveryRetryIntegrationTest.java
 ### Incremental Delivery
 
 1. Deliver and verify the fanout decision/worker slice (US1).
-2. Add the unchanged RabbitMQ event bridge and local notification regression
-   (US2).
+2. Add the unchanged RabbitMQ event bridge and local notification regression (US2).
 3. Add retry-safe feed writes and cut over from the monolith handler (US3).
 4. Run the complete quickstart and both Maven test suites.
 

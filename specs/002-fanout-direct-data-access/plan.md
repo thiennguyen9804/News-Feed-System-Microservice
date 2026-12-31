@@ -15,7 +15,8 @@ monolith code or schema changes are included.
 Repository inspection found the monolith currently maps relationships and user
 settings through JPA; no Neo4j relationship model or synchronization path exists
 in source. This plan therefore assumes Neo4j is already populated and current.
-The PostgreSQL source must contain current user/settings data before cutover. Migration and ongoing writer ownership are external prerequisites; Fanout Service does not copy or synchronize this data.
+The PostgreSQL source must contain current user/settings data before cutover. Migration and ongoing writer ownership are
+external prerequisites; Fanout Service does not copy or synchronize this data.
 Neo4j graph contract is defined in this feature's contracts and must be
 verified against the supplied data before implementation.
 
@@ -150,6 +151,6 @@ read model/repository for `user_settings`; do not share monolith entity classes.
 
 ## Complexity Tracking
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|--------------------------------------|
+| Violation                                                                         | Why Needed                                                                                                                                                        | Simpler Alternative Rejected Because                                                                                                                   |
+|-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Direct read-only access to Social Graph and Identity data (Constitution I and IV) | User explicitly requires Fanout Service to query Neo4j and PostgreSQL without service calls for these reads. Read-only accounts preserve single-writer ownership. | Internal service APIs are rejected by the requested no-service-request constraint. The exception requires architecture approval before implementation. |

@@ -1,7 +1,6 @@
 # Specification Quality Checklist: Fanout REST Ingress and Cache-Aside Reads
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-26
+**Purpose**: Validate specification completeness and quality before proceeding to planning **Created**: 2026-12-26
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality

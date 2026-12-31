@@ -6,7 +6,8 @@
 
 **Status**: Draft
 
-**Input**: User description: "I want to extract fanout of monolith to a separate, existed service name Fanout Service using java 25 + spring boot 4, migrate the code only, ensure no side effect"
+**Input**: User description: "I want to extract fanout of monolith to a separate, existed service name Fanout Service
+using java 25 + spring boot 4, migrate the code only, ensure no side effect"
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -24,14 +25,14 @@ timeline writes.
 
 **Acceptance Scenarios**:
 
-1. **Given** a post from an ordinary account, **When** fanout processes it,
-   **Then** the same eligible followers receive the same timeline entries as
+1. **Given** a post from an ordinary account, **When** fanout processes it, **Then** the same eligible followers receive
+   the same timeline entries as
    before extraction.
-2. **Given** a post from an account above the existing celebrity threshold,
-   **When** fanout processes it, **Then** it skips push fanout and preserves the
+2. **Given** a post from an account above the existing celebrity threshold, **When** fanout processes it, **Then** it
+   skips push fanout and preserves the
    existing pull-on-read behavior.
-3. **Given** a follower is muted, blocked, or restricted by existing preferences,
-   **When** fanout processes a post, **Then** that follower receives no push
+3. **Given** a follower is muted, blocked, or restricted by existing preferences, **When** fanout processes a post,
+   **Then** that follower receives no push
    delivery for the post.
 
 ### User Story 2 - Preserve Existing System Contracts (Priority: P1)
@@ -47,8 +48,8 @@ before-and-after comparison of event consumption and feed-write requests.
 
 **Acceptance Scenarios**:
 
-1. **Given** a valid `PostPublished` event, **When** Fanout Service processes it,
-   **Then** it consumes the existing event shape and emits the same fanout tasks
+1. **Given** a valid `PostPublished` event, **When** Fanout Service processes it, **Then** it consumes the existing
+   event shape and emits the same fanout tasks
    as the current implementation.
 2. **Given** a fanout task is processed, **When** its recipient timeline is
    updated, **Then** the existing `FeedWritePort` contract and timeline cap

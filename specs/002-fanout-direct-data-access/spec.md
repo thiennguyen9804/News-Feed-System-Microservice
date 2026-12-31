@@ -6,7 +6,8 @@
 
 **Status**: Draft
 
-**Input**: User description: "I want the fanout service connect to neo4j to get relationship and query postgresql for user data, not request to another service"
+**Input**: User description: "I want the fanout service connect to neo4j to get relationship and query postgresql for
+user data, not request to another service"
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -51,8 +52,8 @@ existing behavior.
 
 **Acceptance Scenarios**:
 
-1. **Given** followers with ordinary, muted, blocked, and private settings,
-   **When** Fanout Service evaluates recipients, **Then** it creates delivery
+1. **Given** followers with ordinary, muted, blocked, and private settings, **When** Fanout Service evaluates
+   recipients, **Then** it creates delivery
    work only for recipients allowed by existing rules.
 2. **Given** user data cannot be read, **When** Fanout Service evaluates
    recipients, **Then** it fails visibly and does not treat the recipients as
@@ -74,8 +75,8 @@ recipient IDs and delivery payloads.
 
 **Acceptance Scenarios**:
 
-1. **Given** matching relationship and user data in the direct-read sources,
-   **When** the same event is processed, **Then** the eligible recipient set and
+1. **Given** matching relationship and user data in the direct-read sources, **When** the same event is processed,
+   **Then** the eligible recipient set and
    delivery payloads match the existing fanout behavior.
 2. **Given** Fanout Service reads relationship or user data, **When** those
    reads complete, **Then** it has not written or changed either data source.

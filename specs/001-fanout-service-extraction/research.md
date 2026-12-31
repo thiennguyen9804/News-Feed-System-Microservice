@@ -59,8 +59,8 @@
 
 ### Preserve existing decision rules exactly
 
-- **Decision**: Keep the celebrity threshold at the existing configured value
-  (default `10000`), skip push fanout for celebrities, and preserve the current
+- **Decision**: Keep the celebrity threshold at the existing configured value (default `10000`), skip push fanout for
+  celebrities, and preserve the current
   recipient filter and timeline ordering/cap.
 - **Rationale**: `SocialGraphService.isCelebrity` uses `>=` against the
   configured threshold. `UserQueryService.canReceivePostFrom` excludes muted
@@ -85,19 +85,19 @@
 
 ## Verified Repository Evidence
 
-| Evidence | Observation | Design consequence |
-| --- | --- | --- |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/fanout/FanoutOrchestrator.java:25-41` | Two asynchronous local event handlers process per-user work and `PostPublished`. | Move both handlers; use RabbitMQ for cross-process delivery. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/post/PostCommandPort.java:29-45` | Post creation saves post/cache state, then publishes `PostPublished` locally. | Add a relay without replacing local event publication. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/notification/NotificationListener.java:10-25` | Notification logging independently consumes the same local event. | Keep this listener in the monolith. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/SocialGraphPort.java:9-36` | Port is implemented locally with `RelationshipRepository`. | Keep data ownership in the monolith and expose a private adapter. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserQueryPort.java:12-45` | Eligibility filtering uses local user settings and repositories. | Keep the filter behavior behind a private adapter. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/FeedWritePort.java:13-35` | Feed writes mutate a local cache and trim to a configured cap. | Keep the cache owner in the monolith; make retry writes idempotent. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/shared/CacheClient.java:11-38` | The only cache adapter is process-local `ConcurrentHashMap`. | Redis is not a behavior-preserving drop-in for this extraction. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/shared/NewsFeedProperties.java:15-24` | Defaults are celebrity threshold `10000` and timeline cap `1000`. | Preserve both defaults and configurability. |
-| `NewsFeedSystemDesign/contracts/openapi.yaml` | `PostPublished` and `FanoutPostToUser` schemas define the current fields. | Preserve payloads; document Rabbit transport separately. |
-| `Fanout Service/pom.xml` and `Fanout Service/src/main/resources/application.yaml` | Target uses Java 25 / Spring Boot 4.2.1 and declares RabbitMQ, Neo4j, and Redis dependencies; runtime config only names the application. | Use the existing Java/RabbitMQ target; do not infer that Neo4j or Redis is configured. |
-| `NewsFeedSystemDesign/pom.xml` and its `src/main/resources/` | Monolith has Spring Modulith JPA but no RabbitMQ, Neo4j, or Redis integration/configuration. | Reuse persistent event publication support; keep infrastructure provisioning out of scope. |
+| Evidence                                                                                                                   | Observation                                                                                                                              | Design consequence                                                                         |
+|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/fanout/FanoutOrchestrator.java:25-41`         | Two asynchronous local event handlers process per-user work and `PostPublished`.                                                         | Move both handlers; use RabbitMQ for cross-process delivery.                               |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/post/PostCommandPort.java:29-45`              | Post creation saves post/cache state, then publishes `PostPublished` locally.                                                            | Add a relay without replacing local event publication.                                     |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/notification/NotificationListener.java:10-25` | Notification logging independently consumes the same local event.                                                                        | Keep this listener in the monolith.                                                        |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/SocialGraphPort.java:9-36`        | Port is implemented locally with `RelationshipRepository`.                                                                               | Keep data ownership in the monolith and expose a private adapter.                          |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserQueryPort.java:12-45`            | Eligibility filtering uses local user settings and repositories.                                                                         | Keep the filter behavior behind a private adapter.                                         |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/feed/FeedWritePort.java:13-35`                | Feed writes mutate a local cache and trim to a configured cap.                                                                           | Keep the cache owner in the monolith; make retry writes idempotent.                        |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/shared/CacheClient.java:11-38`                        | The only cache adapter is process-local `ConcurrentHashMap`.                                                                             | Redis is not a behavior-preserving drop-in for this extraction.                            |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/shared/NewsFeedProperties.java:15-24`                 | Defaults are celebrity threshold `10000` and timeline cap `1000`.                                                                        | Preserve both defaults and configurability.                                                |
+| `NewsFeedSystemDesign/contracts/openapi.yaml`                                                                              | `PostPublished` and `FanoutPostToUser` schemas define the current fields.                                                                | Preserve payloads; document Rabbit transport separately.                                   |
+| `Fanout Service/pom.xml` and `Fanout Service/src/main/resources/application.yaml`                                          | Target uses Java 25 / Spring Boot 4.2.1 and declares RabbitMQ, Neo4j, and Redis dependencies; runtime config only names the application. | Use the existing Java/RabbitMQ target; do not infer that Neo4j or Redis is configured.     |
+| `NewsFeedSystemDesign/pom.xml` and its `src/main/resources/`                                                               | Monolith has Spring Modulith JPA but no RabbitMQ, Neo4j, or Redis integration/configuration.                                             | Reuse persistent event publication support; keep infrastructure provisioning out of scope. |
 
 Graphify built `graphify-out/graph.json` for `NewsFeedSystemDesign` and returned
 the fanout, port, timeline, event, and test relationships. The graph contains

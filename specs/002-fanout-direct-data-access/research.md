@@ -70,14 +70,14 @@
 
 ## Verified Repository Evidence
 
-| Evidence | Observation | Design consequence |
-| --- | --- | --- |
-| Graphify `def RelationshipEntity` and `def SocialGraphPort`; `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/RelationshipEntity.java` | The monolith currently maps `relationships` through JPA fields `id`, `followerId`, `followeeId`, and `createdAt`. | Do not assume the monolith currently writes Neo4j; require a populated graph source as an external prerequisite. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/RelationshipRepository.java` and `SocialGraphPort.java` | Celebrity count is `countByFolloweeId`; followers are records with the requested author as `followeeId`. `NewsFeedProperties` defaults the threshold to `10000`. | Query incoming `FOLLOWS` relationships and preserve `>= threshold`. |
-| Graphify `def UserSettingsEntity` and `def UserQueryPort`; `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserSettingsEntity.java` | User settings are JPA-owned fields: `userId`, muted IDs, blocked IDs, and visibility. | Create a service-owned read mapping for the existing PostgreSQL schema. |
-| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserQueryPort.java` | Eligibility rejects muted/blocked authors and case-insensitive `private`; missing settings default to eligible. | Preserve these rules and the missing-row default exactly. |
-| `News-Feed-Fanout-Service/pom.xml` | Existing target uses Java 25 and Spring Boot 4.2.1. The service uses RabbitMQ for the input listener and delivery publisher. | Add only required Neo4j and PostgreSQL/JPA dependencies; retain RabbitMQ publishing and remove feed-write HTTP support. |
-| `NewsFeedSystemDesign/src/main/resources/application.yaml` | No Neo4j/PostgreSQL connection configuration is present there; JPA schema/data configuration is otherwise environment/profile-owned. | Do not edit monolith configuration; service receives its own runtime connection properties. |
+| Evidence                                                                                                                                                                       | Observation                                                                                                                                                      | Design consequence                                                                                                      |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| Graphify `def RelationshipEntity` and `def SocialGraphPort`; `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/RelationshipEntity.java` | The monolith currently maps `relationships` through JPA fields `id`, `followerId`, `followeeId`, and `createdAt`.                                                | Do not assume the monolith currently writes Neo4j; require a populated graph source as an external prerequisite.        |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/socialgraph/RelationshipRepository.java` and `SocialGraphPort.java`                               | Celebrity count is `countByFolloweeId`; followers are records with the requested author as `followeeId`. `NewsFeedProperties` defaults the threshold to `10000`. | Query incoming `FOLLOWS` relationships and preserve `>= threshold`.                                                     |
+| Graphify `def UserSettingsEntity` and `def UserQueryPort`; `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserSettingsEntity.java`      | User settings are JPA-owned fields: `userId`, muted IDs, blocked IDs, and visibility.                                                                            | Create a service-owned read mapping for the existing PostgreSQL schema.                                                 |
+| `NewsFeedSystemDesign/src/main/java/com/example/newsfeedsystemdesign/modules/identity/UserQueryPort.java`                                                                      | Eligibility rejects muted/blocked authors and case-insensitive `private`; missing settings default to eligible.                                                  | Preserve these rules and the missing-row default exactly.                                                               |
+| `News-Feed-Fanout-Service/pom.xml`                                                                                                                                             | Existing target uses Java 25 and Spring Boot 4.2.1. The service uses RabbitMQ for the input listener and delivery publisher.                                     | Add only required Neo4j and PostgreSQL/JPA dependencies; retain RabbitMQ publishing and remove feed-write HTTP support. |
+| `NewsFeedSystemDesign/src/main/resources/application.yaml`                                                                                                                     | No Neo4j/PostgreSQL connection configuration is present there; JPA schema/data configuration is otherwise environment/profile-owned.                             | Do not edit monolith configuration; service receives its own runtime connection properties.                             |
 
 Graphify was used to locate the relationship, settings, and port definitions.
 The checked-in source remains authoritative for exact filtering and threshold
@@ -85,9 +85,12 @@ behavior.
 
 ## External References
 
-- Spring Boot, [Working with NoSQL Technologies](https://docs.spring.io/spring-boot/reference/data/nosql.html): Neo4j auto-configuration and runtime properties.
-- Spring Boot, [SQL Databases](https://docs.spring.io/spring-boot/reference/data/sql.html): datasource properties and SQL access patterns.
-- Spring Data Neo4j, [Reference Documentation](https://docs.spring.io/spring-data/neo4j/reference/): parameterized graph reads and transaction support.
+- Spring Boot, [Working with NoSQL Technologies](https://docs.spring.io/spring-boot/reference/data/nosql.html): Neo4j
+  auto-configuration and runtime properties.
+- Spring Boot, [SQL Databases](https://docs.spring.io/spring-boot/reference/data/sql.html): datasource properties and
+  SQL access patterns.
+- Spring Data Neo4j, [Reference Documentation](https://docs.spring.io/spring-data/neo4j/reference/): parameterized graph
+  reads and transaction support.
 
 ## Risks and Prerequisites
 

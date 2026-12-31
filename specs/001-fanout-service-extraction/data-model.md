@@ -7,12 +7,12 @@ the existing schema in `NewsFeedSystemDesign/contracts/openapi.yaml`.
 
 Represents a post event emitted by the monolith and consumed by Fanout Service.
 
-| Field | Type | Required | Validation |
-| --- | --- | --- | --- |
-| `event_id` | string | Yes | Stable identifier for delivery tracing and replay handling. |
-| `post_id` | string | Yes | ID-only reference to the published post. |
-| `author_id` | string | Yes | ID-only reference to the author. |
-| `created_at` | date-time | Yes | Preserve the source timestamp and its instant. |
+| Field        | Type      | Required | Validation                                                  |
+|--------------|-----------|----------|-------------------------------------------------------------|
+| `event_id`   | string    | Yes      | Stable identifier for delivery tracing and replay handling. |
+| `post_id`    | string    | Yes      | ID-only reference to the published post.                    |
+| `author_id`  | string    | Yes      | ID-only reference to the author.                            |
+| `created_at` | date-time | Yes      | Preserve the source timestamp and its instant.              |
 
 The local monolith event continues to feed `NotificationListener`; the RabbitMQ
 copy is consumed only by Fanout Service.
@@ -21,11 +21,11 @@ copy is consumed only by Fanout Service.
 
 Represents asynchronous delivery work for one recipient.
 
-| Field | Type | Required | Validation |
-| --- | --- | --- | --- |
-| `post_id` | string | Yes | ID-only reference to the post. |
-| `recipient_id` | string | Yes | ID-only reference to the feed owner. |
-| `created_at` | date-time | Yes | Preserve the source post time. |
+| Field          | Type      | Required | Validation                           |
+|----------------|-----------|----------|--------------------------------------|
+| `post_id`      | string    | Yes      | ID-only reference to the post.       |
+| `recipient_id` | string    | Yes      | ID-only reference to the feed owner. |
+| `created_at`   | date-time | Yes      | Preserve the source post time.       |
 
 Use `(recipient_id, post_id)` as the stable work identity. Keep payload fields
 unchanged; transport metadata may carry the same identity for deduplication.

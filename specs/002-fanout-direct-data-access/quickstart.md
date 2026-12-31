@@ -10,7 +10,8 @@
 - Neo4j is populated with current `User` nodes and `FOLLOWS` relationships as
   defined in [neo4j-relationship-read.md](contracts/neo4j-relationship-read.md).
 - PostgreSQL contains the existing `user_settings` schema and collection tables.
-- PostgreSQL contains current user and settings data before cutover. If the source data currently lives in MySQL, arrange migration and ongoing writer ownership outside Fanout Service; this service does not copy or synchronize data.
+- PostgreSQL contains current user and settings data before cutover. If the source data currently lives in MySQL,
+  arrange migration and ongoing writer ownership outside Fanout Service; this service does not copy or synchronize data.
 - Confirm PostgreSQL table, column, and collection-table names against the read mapping before enabling the service.
 - Fanout Service has read-only Neo4j/PostgreSQL credentials and its RabbitMQ runtime
   settings.

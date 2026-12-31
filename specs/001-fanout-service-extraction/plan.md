@@ -2,7 +2,8 @@
 
 **Branch**: `001-fanout-service-extraction` | **Date**: 2026-12-25 | **Spec**: [spec.md](spec.md)
 
-**Input**: Extract fanout into the existing Java 25 / Spring Boot 4 Fanout Service. Use RabbitMQ for asynchronous delivery and preserve current feed behavior.
+**Input**: Extract fanout into the existing Java 25 / Spring Boot 4 Fanout Service. Use RabbitMQ for asynchronous
+delivery and preserve current feed behavior.
 
 ## Summary
 
